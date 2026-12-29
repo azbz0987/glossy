@@ -6,10 +6,10 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer data-surface="dark" className="overflow-hidden pt-[var(--section-y-sm)]">
+    <footer data-surface="cream" className="overflow-hidden pt-[var(--section-y-sm)]">
       <div className="container-gl grid-12 gap-y-12">
         <div className="lg:col-span-5">
-          <p className="t-h2 max-w-[10ch]">{BRAND.slogan}</p>
+          <p className="t-h2 max-w-[12ch]">{BRAND.slogan}</p>
         </div>
 
         <nav aria-label="푸터 메뉴" className="md:col-span-3 lg:col-start-7 lg:col-span-2">
@@ -36,7 +36,7 @@ export function Footer() {
 
         <div className="md:col-span-3 lg:col-span-2">
           <h2 className="t-label mb-5 text-fg-muted">Contact</h2>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="link-draw break-all font-heading font-semibold hover:text-accent-fg">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="link-draw break-all font-heading hover:text-accent-fg">
             {CONTACT_EMAIL}
           </a>
         </div>
@@ -44,9 +44,9 @@ export function Footer() {
 
       <p
         aria-hidden="true"
-        className="mt-[var(--section-y-sm)] select-none text-center font-display text-[25vw] leading-[0.78] tracking-[-0.01em] text-paper"
+        className="mt-[var(--section-y-sm)] select-none text-center font-display text-[23vw] font-light leading-[0.86] tracking-[-0.03em] text-accent"
       >
-        GL<span className="text-pink">O</span>SSY
+        GLOSSY
       </p>
 
       <div className="container-gl flex flex-wrap justify-between gap-3 border-t border-line py-6">

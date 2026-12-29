@@ -16,7 +16,7 @@ type SectionTitleProps = {
   className?: string
 }
 
-/** 섹션 제목: 인덱스 + 아이브로 + Bebas 대형 타이틀 + 설명/액션 (Laptop 이상 좌우 분할) */
+/** 섹션 제목: 인덱스 + 아이브로 + 대형 타이틀 + 설명/액션 (Laptop 이상 좌우 분할) */
 export function SectionTitle({
   index,
   eyebrow,

@@ -8,7 +8,7 @@ import { formatPrice } from '@/lib/format'
 import { useFocusTrap } from '@/hooks/useFocusTrap'
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll'
 import { Button } from '@/components/ui/Button'
-import { ChromeBadge } from '@/components/ui/ChromeBadge'
+import { Badge } from '@/components/ui/Badge'
 import { SmartImage } from '@/components/ui/SmartImage'
 
 type ProductModalProps = {
@@ -69,7 +69,7 @@ function ModalContent({ product, onClose }: { product: ProductDetail; onClose: (
         aria-labelledby={titleId}
         aria-describedby={descId}
         tabIndex={-1}
-        className="relative grid max-h-[92dvh] w-full overflow-y-auto overscroll-contain bg-paper text-ink outline-none md:max-h-[min(86dvh,760px)] md:max-w-5xl md:grid-cols-2 md:overflow-hidden"
+        className="relative grid max-h-[92dvh] w-full overflow-y-auto overscroll-contain bg-paper text-ink outline-none max-md:rounded-t-2xl md:rounded-2xl md:max-h-[min(86dvh,760px)] md:max-w-5xl md:grid-cols-2 md:overflow-hidden"
         initial={isSheet ? { y: '100%' } : { opacity: 0, y: 40, scale: 0.98 }}
         animate={isSheet ? { y: 0 } : { opacity: 1, y: 0, scale: 1 }}
         exit={isSheet ? { y: '100%' } : { opacity: 0, y: 24, scale: 0.98 }}
@@ -78,13 +78,13 @@ function ModalContent({ product, onClose }: { product: ProductDetail; onClose: (
         {/* Visual */}
         <div className="relative ratio-square md:aspect-auto md:h-full" style={{ background: shade?.hex }}>
           <SmartImage image={product.image} className="absolute inset-0 mix-blend-multiply" />
-          <ChromeBadge className="absolute left-4 top-4">{product.collection}</ChromeBadge>
+          <Badge className="absolute left-4 top-4">{product.collection}</Badge>
           {shade && (
             <motion.div
               key={shade.id}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              className="absolute bottom-4 left-4 flex items-center gap-3 bg-paper px-3 py-2"
+              className="absolute bottom-4 left-4 flex items-center gap-3 rounded-lg bg-paper px-3 py-2"
             >
               <span className="size-6 rounded-full" style={{ background: shade.hex }} aria-hidden="true" />
               <span className="t-label">
@@ -97,11 +97,11 @@ function ModalContent({ product, onClose }: { product: ProductDetail; onClose: (
         {/* Info */}
         <div className="grid content-start gap-6 p-6 md:overflow-y-auto md:p-10">
           <div className="grid gap-3 pr-10">
-            <p className="t-label text-gray-ink">{product.categoryId}</p>
+            <p className="t-label capitalize text-gray-ink">{product.categoryId}</p>
             <h2 id={titleId} className="t-h2">
               {product.name}
             </h2>
-            <p className="font-heading text-lg font-semibold">{product.tagline}</p>
+            <p className="font-heading text-lg">{product.tagline}</p>
           </div>
           <p id={descId} className="t-body text-gray-ink">
             {product.description}
@@ -139,11 +139,11 @@ function ModalContent({ product, onClose }: { product: ProductDetail; onClose: (
           <dl className="grid grid-cols-2 gap-4 border-t border-[var(--gl-line)] pt-5">
             <div className="grid gap-1">
               <dt className="t-label text-gray-ink">Texture</dt>
-              <dd className="font-heading font-semibold">{product.texture}</dd>
+              <dd className="font-heading">{product.texture}</dd>
             </div>
             <div className="grid gap-1">
               <dt className="t-label text-gray-ink">Price</dt>
-              <dd className="t-num font-heading font-semibold">{formatPrice(product.price)}</dd>
+              <dd className="t-num font-heading">{formatPrice(product.price)}</dd>
             </div>
           </dl>
 

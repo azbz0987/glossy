@@ -3,15 +3,15 @@
 > 자동 생성 파일 — `node scripts/image-doc.mjs`. 원본 목록은 `scripts/image-sources.mjs`.
 > 시각 검수 페이지: `docs/image-library.html` (glossy 폴더를 루트로 정적 서버 실행 후 열기)
 
-- 총 **118장** · 출력 파일 **874개** (AVIF + WebP, 크롭·폭별)
-- 출처: Unsplash 85장 · Pexels 33장
-- 라이선스 주의 0장 (실존 브랜드 로고 노출)
+- 총 **120장** · 출력 파일 **934개** (AVIF + WebP, 크롭·폭별)
+- 출처: Unsplash 85장 · Pexels 34장
+- 라이선스 주의 1장 (로고 노출 또는 출처 미확인)
 
 ## 페이지별 사용 수
 
 | 페이지 | 이미지 수 |
 |---|---|
-| Home | 33 |
+| Home | 35 |
 | Collection | 57 |
 | Product Detail | 53 |
 | Editorial | 15 |
@@ -19,10 +19,11 @@
 | Beauty Lab | 21 |
 | About | 6 |
 
-## Hero Campaign (6)
+## Hero Campaign (7)
 
 | 파일명 | 용도·사용 위치 | 비율(크롭) | 적용 페이지 | Alt | 출처 | 라이선스 |
 |---|---|---|---|---|---|---|
+| `hero/hero-home-clear-rose` | Hero 캠페인 메인 | product 3/4 | Home | 크림색 배경 앞, 볼에 연한 로즈 블러셔를 하고 촉촉한 입술을 한 흑발 모델 | 직접 제공 · 미확인 | ⚠ 확인 완료 · 사용자가 직접 제공한 이미지. 공개 사용 전 출처·라이선스 확인 필요 |
 | `hero/hero-home-split-pink-eye` | Hero 캠페인 메인 | hero-desktop 16/9<br>hero-mobile 4/5 | Home | 빨간 패널 뒤로 얼굴 반쪽만 드러낸, 핑크 아이 메이크업의 모델 | [Unsplash](https://unsplash.com/photos/H_bc6P0VjBQ) · Apostolos Vamvouras | ✅ Unsplash License |
 | `hero/hero-collection-glossy-lips` | Hero 배경 | hero-desktop 16/9<br>hero-mobile 4/5 | Collection | 윤기 나는 글로스를 바른 입술 클로즈업 | [Unsplash](https://unsplash.com/photos/LrXd_-dgwbk) · Michał Bińkiewicz | ✅ Unsplash License |
 | `hero/hero-editorial-pink-glitter-face` | Cover story 풀스크린 | hero-desktop 16/9<br>hero-mobile 4/5 | Editorial | 어두운 배경, 얼굴 전체를 핑크 페인트로 덮고 은색 목걸이를 한 모델 | [Unsplash](https://unsplash.com/photos/rLtI9xhA4KM) · IRIS AVI | ✅ Unsplash License |
@@ -50,7 +51,7 @@
 | `products/product-lipstick-red-row` | LIP 제품 호버·갤러리 | product 3/4 | Collection, Product Detail | 반사되는 바닥 위에 늘어선 빨간 립스틱들 | [Unsplash](https://unsplash.com/photos/qJTqZFjL95c) · Mehmet Ali Turan | ✅ Unsplash License |
 | `products/product-gloss-wand-magenta` | LIP 제품 메인 | product 3/4 | Collection, Product Detail | 마젠타 배경 위에 놓인 핑크 튜브 | [Pexels](https://www.pexels.com/photo/3373717/) · Shiny Diamond | ✅ Pexels License |
 | `products/product-serum-pink-bottle` | FACE 제품 메인 | product 3/4 | Collection, Product Detail | 연핑크 배경, 스포이트가 달린 투명 핑크 세럼 병 | [Unsplash](https://unsplash.com/photos/87UiYDcK3_I) · Marina Zaharkina | ✅ Unsplash License |
-| `products/product-cream-tube-white` | FACE 제품 메인 | product 3/4 | Collection, Product Detail | 연분홍 벽 앞 선반에 세워진 흰색 무지 튜브 | [Unsplash](https://unsplash.com/photos/GxJ2vyVZZGI) · Point Normal | ✅ Unsplash License |
+| `products/product-cream-tube-white` | FACE 제품 메인 | product 3/4<br>square 1/1 | Collection, Product Detail | 연분홍 벽 앞 선반에 세워진 흰색 무지 튜브 | [Unsplash](https://unsplash.com/photos/GxJ2vyVZZGI) · Point Normal | ✅ Unsplash License |
 | `products/product-powder-orange-brush` | FACE 제품 메인 | product 3/4 | Collection, Product Detail | 흩뿌려진 코럴 파우더 위의 메이크업 브러시 | [Unsplash](https://unsplash.com/photos/BuPHrr4rbR0) · Denisa Rama | ✅ Unsplash License |
 | `products/product-powder-pink-brush` | FACE 제품 메인 | product 3/4 | Collection, Product Detail | 흰 배경, 핑크 파우더 용기와 브러시 | [Unsplash](https://unsplash.com/photos/mVdzV_HTyH4) · Joanna Kosinska | ✅ Unsplash License |
 | `products/product-blush-pressed-broken` | FACE 제품 호버·갤러리 | product 3/4 | Collection, Product Detail | 깨진 로즈 블러셔 팬 클로즈업 | [Unsplash](https://unsplash.com/photos/o1AnxGd6QHI) · melanfolia | ✅ Unsplash License |
@@ -67,16 +68,16 @@
 | `products/product-nail-pink-bottle` | NAIL 제품 메인 | product 3/4 | Collection, Product Detail | 흰 바탕에 놓인 연핑크 매니큐어 한 병 | [Unsplash](https://unsplash.com/photos/sggvubXCOQ0) · Kelly Sikkema | ✅ Unsplash License |
 | `products/product-nail-violet-spill` | NAIL 제품 메인 | product 3/4 | Collection, Product Detail | 쏟아진 보라·올리브 에나멜과 매니큐어 병 | [Unsplash](https://unsplash.com/photos/2O0TgnpH6_4) · Maria Lupan | ✅ Unsplash License |
 | `products/product-gloss-pink-wave` | LIP 제품 메인 | product 3/4 | Collection, Product Detail | 핑크 곡면 배경 앞에 세운 누드 립글로스 | [Pexels](https://www.pexels.com/photo/17806623/) · Neneqo Fotógrafo | ✅ Pexels License |
-| `products/product-lipstick-scatter-pink` | LIP 제품 메인 | product 3/4 | Collection, Product Detail | 연핑크 바탕 위에 흩어 놓은 립스틱과 투명 캡 | [Pexels](https://www.pexels.com/photo/7256139/) · DS stories | ✅ Pexels License |
+| `products/product-lipstick-scatter-pink` | LIP 제품 메인 | product 3/4<br>square 1/1 | Collection, Product Detail | 연핑크 바탕 위에 흩어 놓은 립스틱과 투명 캡 | [Pexels](https://www.pexels.com/photo/7256139/) · DS stories | ✅ Pexels License |
 | `products/product-lipstick-nude-trio` | LIP 제품 메인 | product 3/4 | Collection, Product Detail | 흰 배경 위 브라운·코럴·핑크 립스틱 세 개 | [Pexels](https://www.pexels.com/photo/7256093/) · DS stories | ✅ Pexels License |
 | `products/product-lip-liner-set` | LIP 제품 호버·갤러리 | product 3/4 | Collection, Product Detail | 연핑크 바탕 위 립 라이너와 립스틱 두 개 | [Pexels](https://www.pexels.com/photo/7256136/) · DS stories | ✅ Pexels License |
 | `products/product-liquid-liner-violet` | EYE 제품 메인 | product 3/4 | Collection, Product Detail | 보라 배경에 세운 코럴 컬러 리퀴드 라이너 | [Pexels](https://www.pexels.com/photo/16695682/) · Noemí Jiménez | ✅ Pexels License |
 | `products/product-face-powder-crushed` | FACE 제품 호버·갤러리 | product 3/4 | Collection, Product Detail | 살구색 바탕 위로 부서진 핑크 파우더 | [Pexels](https://www.pexels.com/photo/7256074/) · DS stories | ✅ Pexels License |
 | `products/product-blush-jar-red` | FACE 제품 메인 | product 3/4 | Collection, Product Detail | 크림색 바탕 모서리의 붉은 블러셔 용기 | [Pexels](https://www.pexels.com/photo/5908363/) · Mike Murray | ✅ Pexels License |
-| `products/product-compact-pink` | FACE 제품 메인 | product 3/4 | Collection, Product Detail | 연핑크 바탕 위 쉬머 파우더 콤팩트 | [Pexels](https://www.pexels.com/photo/7256135/) · DS stories | ✅ Pexels License |
+| `products/product-compact-pink` | FACE 제품 메인 | product 3/4<br>tall 2/3 | Collection, Product Detail | 연핑크 바탕 위 쉬머 파우더 콤팩트 | [Pexels](https://www.pexels.com/photo/7256135/) · DS stories | ✅ Pexels License |
 | `products/product-compact-duo-sponge` | FACE 제품 메인 | product 3/4 | Collection, Product Detail | 베이지 바탕 위 파우더 콤팩트 두 개와 퍼프 | [Pexels](https://www.pexels.com/photo/7256153/) · DS stories | ✅ Pexels License |
 | `products/product-compact-orange` | FACE 제품 메인 | product 3/4 | Collection, Product Detail | 오렌지 배경 위 거울이 열린 파우더 콤팩트 | [Pexels](https://www.pexels.com/photo/16212410/) · Georgie Devlin | ✅ Pexels License |
-| `products/product-bottle-white-pink` | FACE 제품 메인 | product 3/4 | Collection, Product Detail | 핑크 배경에 세운 흰색 무지 보틀 | [Pexels](https://www.pexels.com/photo/8533228/) · Hanna Pad | ✅ Pexels License |
+| `products/product-bottle-white-pink` | FACE 제품 메인 | product 3/4<br>tall 2/3 | Collection, Product Detail | 핑크 배경에 세운 흰색 무지 보틀 | [Pexels](https://www.pexels.com/photo/8533228/) · Hanna Pad | ✅ Pexels License |
 | `products/product-pigment-pots` | FACE 제품 호버·갤러리 | product 3/4 | Collection, Product Detail | 크림 바탕 위 붉은 크림 블러셔 팟 세 개 | [Pexels](https://www.pexels.com/photo/8128071/) · Ron Lach | ✅ Pexels License |
 | `products/product-foundation-set` | FACE 제품 메인 | product 3/4 | Collection, Product Detail | 살구색 바탕 위 파운데이션·컨실러·퍼프 | [Pexels](https://www.pexels.com/photo/7256108/) · DS stories | ✅ Pexels License |
 | `products/product-nail-pastel-pour` | NAIL 제품 메인 | product 3/4 | Collection, Product Detail | 회색 바탕 위 민트·핑크·코럴 에나멜이 솟아오른 세 병 | [Pexels](https://www.pexels.com/photo/7256116/) · DS stories | ✅ Pexels License |
@@ -100,9 +101,9 @@
 | `editorial/editorial-neon-yellow-liner` | 기사 커버 | landscape 3/2<br>portrait 4/5 | Editorial, Editorial Detail | 청록 머리장식, 네온 옐로 아이섀도와 빨간 립 | [Unsplash](https://unsplash.com/photos/CubUD0CtoLs) · Sima Koocheki | ✅ Unsplash License |
 | `editorial/editorial-graphic-dots` | 기사 커버 | landscape 3/2<br>portrait 4/5 | Editorial, Editorial Detail | 얼굴에 검은 도트를 찍고 검은 립을 바른 그래픽 메이크업 | [Unsplash](https://unsplash.com/photos/-Jcah0DKyqE) · Sima Koocheki | ✅ Unsplash License |
 | `editorial/editorial-blue-glitter-eye` | 본문 image 블록 | landscape 3/2<br>portrait 4/5 | Editorial Detail | 하늘색 배경, 눈가에 파란 글리터를 붙인 모델 | [Unsplash](https://unsplash.com/photos/uBFSAiw-LB8) · ola szkolda | ✅ Unsplash License |
-| `editorial/editorial-pink-graphic-eye` | 본문 imagePair | portrait 4/5<br>square 1/1 | Editorial Detail | 눈 아래 핑크 삼각형 그래픽 라인을 그린 모델 | [Unsplash](https://unsplash.com/photos/ED6SbGHnSgI) · Alexa Portoraro | ✅ Unsplash License |
+| `editorial/editorial-pink-graphic-eye` | 본문 imagePair | portrait 4/5<br>square 1/1<br>landscape 3/2 | Editorial Detail | 눈 아래 핑크 삼각형 그래픽 라인을 그린 모델 | [Unsplash](https://unsplash.com/photos/ED6SbGHnSgI) · Alexa Portoraro | ✅ Unsplash License |
 | `editorial/editorial-blue-orange-eye` | Next story 풀폭 푸터 | portrait 4/5 | Editorial Detail | 검은 배경, 파랑·주황 컬러 아이 메이크업과 검은 터틀넥 | [Unsplash](https://unsplash.com/photos/Xbq3WU0vwHE) · Good Faces | ✅ Unsplash License |
-| `editorial/editorial-silver-jewel-eye` | 본문 · Chrome Eye 룩 | portrait 4/5<br>square 1/1 | Editorial Detail, Beauty Lab | 눈가에 은색 페인트와 주얼을 얹은 모델 | [Unsplash](https://unsplash.com/photos/kW2TCB6pkxY) · Shane Devlin | ✅ Unsplash License |
+| `editorial/editorial-silver-jewel-eye` | 본문 · Chrome Eye 룩 | portrait 4/5<br>square 1/1<br>tall 2/3 | Editorial Detail, Beauty Lab | 눈가에 은색 페인트와 주얼을 얹은 모델 | [Unsplash](https://unsplash.com/photos/kW2TCB6pkxY) · Shane Devlin | ✅ Unsplash License |
 | `editorial/editorial-color-wash-eye` | 본문 image 블록 | portrait 4/5 | Editorial Detail | 핑크·블루 컬러 아이 메이크업에 핑크 립, 푸른 빛이 번진 얼굴 클로즈업 | [Unsplash](https://unsplash.com/photos/kwoAigKnlfo) · Chalo Garcia | ✅ Unsplash License |
 | `editorial/editorial-hot-pink-wing-macro` | 커버 스토리 | landscape 3/2<br>portrait 4/5 | Home, Editorial | 눈꼬리를 날렵하게 뺀 핫핑크 섀도와 핑크 립 클로즈업 | [Pexels](https://www.pexels.com/photo/27521010/) · Shahin Mren | ✅ Pexels License |
 | `editorial/editorial-orange-lip-tint` | 트렌드 | tall 2/3 | Home | 오렌지 립 틴트를 바르는 입술 옆모습 | [Pexels](https://www.pexels.com/photo/32272839/) · Evilin silva | ✅ Pexels License |
@@ -121,10 +122,11 @@
 | `models/model-orange-sunlight` | Brand intro 메인 | tall 2/3<br>portrait 4/5 | Home | 오렌지 배경 앞, 볼에 동그란 햇빛이 비치는 핑크 셔츠 차림의 모델 | [Pexels](https://www.pexels.com/photo/8206820/) · Antoni Shkraba | ✅ Pexels License |
 | `models/model-hot-pink-wing` | Brand intro 서브 | tall 2/3 | Home | 핫핑크 윙 아이라인과 핑크 립을 한 단발머리 모델 | [Pexels](https://www.pexels.com/photo/27521014/) · Shahin Mren | ✅ Pexels License |
 
-## Beauty Texture (15)
+## Beauty Texture (16)
 
 | 파일명 | 용도·사용 위치 | 비율(크롭) | 적용 페이지 | Alt | 출처 | 라이선스 |
 |---|---|---|---|---|---|---|
+| `textures/texture-pink-gloss-lips` | 기사 커버 · 트렌드 · 제품 호버 | square 1/1<br>tall 2/3 | Home | 물기 어린 핑크 글로스를 바른 입술 매크로 | [Pexels](https://www.pexels.com/photo/12829921/) · Julija Šileikaitė | ✅ Pexels License |
 | `textures/texture-red-gloss-liquid` | Gloss 피니시 매크로 | square 1/1 | Product Detail, Beauty Lab | 광택이 흐르는 빨간 액체 클로즈업 | [Unsplash](https://unsplash.com/photos/TVmzv9bogDk) · Irene Demetri | ✅ Unsplash License |
 | `textures/texture-red-lipstick-smear` | Matte 피니시 매크로 | square 1/1 | Product Detail, Beauty Lab | 빨간 립스틱을 넓게 펴 바른 질감 | [Unsplash](https://unsplash.com/photos/huBJSRJmuvo) · Madison Oren | ✅ Unsplash License |
 | `textures/texture-orange-lipstick-smear` | Cream 피니시 매크로 | square 1/1 | Product Detail, Beauty Lab | 흰 바탕 위로 길게 문지른 오렌지 립스틱 | [Unsplash](https://unsplash.com/photos/dlR-BNDWz3g) · Igor Rand | ✅ Unsplash License |
@@ -133,7 +135,7 @@
 | `textures/texture-red-swatch-skin` | 피부 위 스와치 | square 1/1 | Product Detail | 손등에 그은 빨간 립 스와치 | [Unsplash](https://unsplash.com/photos/rktHjYyQpvU) · Alex Gallegos | ✅ Unsplash License |
 | `textures/texture-glitter-lip` | Glitter 피니시 매크로 | square 1/1<br>portrait 4/5 | Product Detail, Beauty Lab | 반짝이는 글리터 글로스를 바른 입술 매크로 | [Unsplash](https://unsplash.com/photos/L6QQGJmHtsY) · Klara Kulikova | ✅ Unsplash License |
 | `textures/texture-pink-liquid-marble` | 텍스처 갤러리 | square 1/1 | Home, Beauty Lab | 핑크와 흰색이 섞여 흐르는 리퀴드 마블 | [Unsplash](https://unsplash.com/photos/u2RlwQc1qiQ) · Pawel Czerwinski | ✅ Unsplash License |
-| `textures/texture-orange-ink-cloud` | 텍스처 갤러리 | square 1/1 | Home, Beauty Lab | 물속에 번지는 코럴 잉크 구름 | [Unsplash](https://unsplash.com/photos/sXESiqE2gN0) · Pawel Czerwinski | ✅ Unsplash License |
+| `textures/texture-orange-ink-cloud` | 텍스처 갤러리 | square 1/1<br>wide 16/9 | Home, Beauty Lab | 물속에 번지는 코럴 잉크 구름 | [Unsplash](https://unsplash.com/photos/sXESiqE2gN0) · Pawel Czerwinski | ✅ Unsplash License |
 | `textures/texture-chrome-iridescent` | Chrome 피니시 매크로 | square 1/1 | Beauty Lab | 무지갯빛이 도는 크롬 표면 | [Unsplash](https://unsplash.com/photos/ZNkiEWL02mI) · vackground.com | ✅ Unsplash License |
 | `textures/texture-chrome-flow` | Chrome 피니시 매크로 | square 1/1<br>wide 16/9 | Beauty Lab, Product Detail | 빛을 반사하며 소용돌이치는 은색 금속 액체 | [Unsplash](https://unsplash.com/photos/UkBfj-Ju9Wk) · Logan Voss | ✅ Unsplash License |
 | `textures/texture-silver-glitter` | Shimmer 피니시 매크로 | square 1/1 | Beauty Lab | 미세한 은색 입자가 반짝이는 글리터 표면 | [Unsplash](https://unsplash.com/photos/_EzTds6Fo44) · Pierre Bamin | ✅ Unsplash License |

@@ -3,7 +3,7 @@ import { gsap, MOTION_OK, useGSAP } from '@/lib/gsap'
 import { getImage } from '@/lib/images'
 import { SmartImage } from '@/components/ui/SmartImage'
 
-const BACKGROUND = getImage('bg-orange-liquid', 'wide')
+const BACKGROUND = getImage('texture-orange-ink-cloud', 'wide')
 
 /** 풀스크린 슬로건: 좁은 창에서 화면 전체로 열리고, 세 줄이 서로 다른 방향으로 흐름 */
 export function StatementSection() {
@@ -41,10 +41,10 @@ export function StatementSection() {
         <div data-statement-bg className="absolute inset-0">
           <SmartImage image={BACKGROUND} sizes="(max-width: 1023px) 200vw, 130vw" />
         </div>
-        <h2 className="relative w-full px-[var(--gutter-x)] font-display text-[27vw] uppercase leading-[0.82] text-ink lg:text-[min(26vw,37svh)]">
+        <h2 className="relative w-full px-[var(--gutter-x)] font-display text-[19vw] font-light leading-[1.02] tracking-[-0.045em] text-ink lg:text-[min(16vw,28svh)]">
           <span data-shift="-30" className="block">Beauty is</span>{' '}
           <span data-shift="40" className="block text-right lg:pr-[12%]">an</span>{' '}
-          <span data-shift="-20" className="block lg:text-right">attitude.</span>
+          <span data-shift="-20" className="block lg:text-right">attitude</span>
         </h2>
       </div>
     </section>

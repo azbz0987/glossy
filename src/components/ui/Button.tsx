@@ -21,18 +21,18 @@ type AsAnchor = BaseProps & { href: string; to?: never; onClick?: () => void }
 export type ButtonProps = AsButton | AsRouterLink | AsAnchor
 
 const base =
-  'gloss pressable inline-flex items-center justify-center gap-2.5 rounded-full font-heading font-semibold uppercase tracking-[0.08em] whitespace-nowrap select-none transition-[background-color,color,border-color] duration-300 ease-out disabled:cursor-not-allowed disabled:after:hidden'
+  'gloss pressable inline-flex items-center justify-center gap-2.5 rounded-full font-heading font-medium whitespace-nowrap select-none transition-[background-color,color,border-color] duration-300 ease-out disabled:cursor-not-allowed disabled:after:hidden'
 
 const sizes: Record<Size, string> = {
-  md: 'min-h-12 px-6 text-[0.8125rem]',
-  lg: 'min-h-14 px-8 text-sm',
+  md: 'min-h-12 px-6 text-base',
+  lg: 'min-h-14 px-8 text-[1.0625rem]',
 }
 
 const variants: Record<Variant, string> = {
   primary:
     'bg-[var(--btn-bg)] text-[var(--btn-fg)] hover:bg-[var(--btn-hover-bg)] hover:text-[var(--btn-hover-fg)] active:bg-[var(--btn-active-bg)] disabled:bg-disabled disabled:text-disabled-fg',
   secondary:
-    'border-2 border-line-strong bg-transparent text-fg hover:bg-fg hover:text-bg active:bg-fg/85 disabled:border-disabled disabled:text-disabled-fg disabled:bg-transparent',
+    'border border-line-strong bg-transparent text-fg hover:bg-fg hover:text-bg active:bg-fg/85 disabled:border-disabled disabled:text-disabled-fg disabled:bg-transparent',
 }
 
 /** Primary / Secondary 공통 버튼. to → 내부 라우트, href → 앵커·외부 링크, 그 외 → <button> */

@@ -3,16 +3,15 @@ import { COVER_STORY, LATEST_ARTICLES, TRENDS } from '@/data/home'
 import { cn } from '@/lib/cn'
 import { Button } from '@/components/ui/Button'
 import { ParallaxImage } from '@/components/ui/ParallaxImage'
-import { GlossHeart } from '@/components/ui/GlossHeart'
 import { RevealLines } from '@/components/ui/RevealLines'
 import { EditorialCard } from '@/components/cards/EditorialCard'
 
 /** 매거진 섹션: 표지 기사 + 최신 기사 목록 + 메이크업 트렌드 화보 */
 export function EditorialSection() {
   return (
-    <section data-surface="dark" aria-labelledby="editorial-title" className="section">
+    <section data-surface="ivory" aria-labelledby="editorial-title" className="section">
       <div className="container-gl">
-        <div className="grid gap-6 border-b-2 border-line-strong pb-8 md:grid-cols-[1fr_auto] md:items-end">
+        <div className="grid gap-6 border-b border-line-strong pb-8 md:grid-cols-[1fr_auto] md:items-end">
           <h2 id="editorial-title" data-reveal="lines" className="t-h1">
             <RevealLines lines={['Beauty editorial']} />
           </h2>
@@ -34,21 +33,16 @@ export function EditorialSection() {
           </div>
         </div>
 
-        <div className="mt-[var(--section-y-sm)] flex items-center gap-3 md:gap-5">
-          <h3 data-reveal="lines" className="t-h2">
-            <RevealLines lines={['Trends to wear loud']} />
-          </h3>
-          <div data-reveal="fade">
-            <GlossHeart tone="pink" className="size-12 rotate-12 md:size-20" />
-          </div>
-        </div>
+        <h3 data-reveal="lines" className="t-h2 mt-[var(--section-y-sm)]">
+          <RevealLines lines={['Trends to wear lightly']} />
+        </h3>
         <ul className="mt-8 grid gap-x-[var(--grid-gap)] gap-y-10 md:grid-cols-[5fr_3fr_4fr] md:items-start">
           {TRENDS.map((trend, i) => (
             <li
               key={trend.id}
               className={cn('grid gap-4', i === 1 && 'max-md:ml-auto max-md:w-3/4 md:pt-32', i === 2 && 'max-md:w-5/6 md:pt-12')}
             >
-              <ParallaxImage image={trend.image} sizes="(min-width: 768px) 40vw, 90vw" className="ratio-tall" />
+              <ParallaxImage image={trend.image} sizes="(min-width: 768px) 40vw, 90vw" className="ratio-tall rounded-xl" />
               <div>
                 <h4 className="t-h4">{trend.name}</h4>
                 <p className="t-body text-fg-muted">{trend.note}</p>

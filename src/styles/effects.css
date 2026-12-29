@@ -14,17 +14,17 @@
   }
   .gloss:focus-visible::after { transform: skewX(-20deg) translateX(480%); transition: transform var(--dur-slow) var(--ease-expo); }
 
-  /* Chrome — 작은 면적(배지·태그·모노그램) 전용 */
-  .chrome { background: var(--chrome-gradient); color: var(--gl-black); }
+  /* Pearl — 사진 위 작은 라벨·모노그램 */
+  .pearl { background: rgb(255 255 255 / 0.88); color: var(--gl-black); }
 
   /* Text link: 밑줄이 왼쪽→오른쪽으로 그려짐 */
   .link-draw {
     background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 2px; background-position: 0 100%; background-repeat: no-repeat;
+    background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat;
     transition: background-size var(--dur-base) var(--ease-expo), color var(--dur-fast) linear;
   }
-  @media (hover: hover) { .link-draw:hover { background-size: 100% 2px; } }
-  .link-draw:focus-visible, .link-draw[aria-current='page'] { background-size: 100% 2px; }
+  @media (hover: hover) { .link-draw:hover { background-size: 100% 1px; } }
+  .link-draw:focus-visible, .link-draw[aria-current='page'] { background-size: 100% 1px; }
 
   /* 이미지 줌: 부모 호버 시 내부 이미지 확대 */
   .zoom-media { overflow: hidden; }
@@ -47,4 +47,12 @@
   @keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
   @keyframes gl-spin { to { transform: rotate(360deg); } }
   @keyframes gl-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.92); } }
+}
+
+/* 히어로 사진: 왼쪽 경계를 섹션 크림색으로 자연스럽게 연결 */
+@media (min-width: 64rem) {
+  .hero-photo::after {
+    content: ''; position: absolute; inset: 0 auto 0 0; width: 24%; pointer-events: none;
+    background: linear-gradient(90deg, var(--bg) 4%, color-mix(in srgb, var(--bg) 45%, transparent) 40%, transparent);
+  }
 }

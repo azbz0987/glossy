@@ -18,7 +18,7 @@ export function CategoryButton({ label, selected, onClick, count, swatch, classN
       aria-pressed={selected}
       onClick={onClick}
       className={cn(
-        'pressable inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border-2 px-4 font-heading text-[0.8125rem] font-semibold uppercase tracking-[0.08em] transition-colors duration-300 ease-out',
+        'pressable inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-5 font-heading text-base transition-colors duration-300 ease-out',
         selected
           ? 'border-line-strong bg-fg text-bg'
           : 'border-line bg-transparent text-fg hover:border-line-strong hover:bg-hover-surface',

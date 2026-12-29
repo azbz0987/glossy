@@ -22,7 +22,7 @@ export function LabPreviewSection() {
               <RevealLines lines={['Mix it', 'in the lab']} />
             </h2>
             <p data-reveal="fade" className="t-body max-w-[36ch] text-fg-muted">
-              색을 고르고 질감을 바꿔 보세요. 같은 컬러도 피니시가 달라지면 전혀 다른 표정이 됩니다.
+              색을 고르고 질감을 바꿔 보세요. 같은 컬러도 피니시에 따라 맑기가 달라집니다.
             </p>
           </div>
           <div className="grid gap-8">
@@ -38,7 +38,7 @@ export function LabPreviewSection() {
         </div>
 
         <div className="lg:col-span-8!">
-          <div data-reveal="mask" className="relative isolate aspect-[4/5] overflow-hidden md:aspect-[3/2]">
+          <div data-reveal="mask" className="relative isolate aspect-[4/5] overflow-hidden rounded-t-xl md:aspect-[3/2]">
             <AnimatePresence initial={false}>
               <motion.div
                 key={finish.id}
@@ -58,7 +58,7 @@ export function LabPreviewSection() {
               className="absolute inset-0 mix-blend-multiply transition-colors duration-500 ease-out"
               style={{ backgroundColor: shade.hex }}
             />
-            <p aria-live="polite" className="absolute bottom-4 left-4 bg-paper px-4 py-3 text-ink md:bottom-6 md:left-6">
+            <p aria-live="polite" className="absolute bottom-4 left-4 rounded-lg bg-paper px-4 py-3 text-ink md:bottom-6 md:left-6">
               <span className="t-h3 block">{shade.name}</span>
               <span className="t-caption">
                 {finish.label} · <span className="t-num">{shade.hex}</span>
@@ -66,7 +66,7 @@ export function LabPreviewSection() {
             </p>
           </div>
 
-          <div role="group" aria-label="컬러 선택" className="flex h-24 md:h-28">
+          <div role="group" aria-label="컬러 선택" className="flex h-24 overflow-hidden rounded-b-xl md:h-28">
             {LAB_SHADES.map((s) => {
               const selected = s.id === shade.id
               return (

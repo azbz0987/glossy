@@ -14,7 +14,7 @@ export function Navigation({ className }: { className?: string }) {
               end={item.to === '/'}
               className={({ isActive }) =>
                 cn(
-                  'link-draw inline-flex min-h-11 items-center font-heading text-[0.8125rem] font-semibold uppercase tracking-[0.1em] transition-colors duration-150',
+                  'link-draw inline-flex min-h-11 items-center font-heading text-[1.0625rem] transition-colors duration-150',
                   isActive ? 'text-fg' : 'text-fg/75 hover:text-fg',
                 )
               }

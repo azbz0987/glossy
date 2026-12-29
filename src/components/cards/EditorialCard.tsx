@@ -14,7 +14,7 @@ type EditorialCardProps = {
 
 function Meta({ article, className }: { article: ArticleSummary; className?: string }) {
   return (
-    <p className={cn('t-label flex flex-wrap items-center gap-x-3 gap-y-1', className)}>
+    <p className={cn('t-label flex flex-wrap capitalize items-center gap-x-3 gap-y-1', className)}>
       <span>{article.issue}</span>
       <span aria-hidden="true">/</span>
       <span>{article.topic.replace('-', ' ')}</span>
@@ -30,14 +30,14 @@ export function EditorialCard({ article, variant = 'standard', className }: Edit
 
   if (variant === 'feature') {
     return (
-      <Link to={href} className={cn('group relative block overflow-hidden bg-ink text-paper', className)}>
+      <Link to={href} className={cn('group relative block overflow-hidden rounded-xl bg-ink text-paper', className)}>
         <div className="zoom-media aspect-[4/5] md:aspect-[3/2]">
           <SmartImage image={article.cover} />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/15 to-transparent" aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0 grid gap-4 p-5 md:p-10">
-          <Meta article={article} className="text-chrome" />
-          <h3 className="t-h2 max-w-[14ch] text-balance transition-colors duration-300 group-hover:text-pink">{article.title}</h3>
+          <Meta article={article} className="text-paper/90" />
+          <h3 className="t-h2 max-w-[14ch] text-balance transition-colors duration-300 group-hover:text-soft">{article.title}</h3>
           <p className="t-body hidden max-w-[48ch] text-paper/85 md:block">{article.dek}</p>
         </div>
       </Link>
@@ -53,7 +53,7 @@ export function EditorialCard({ article, variant = 'standard', className }: Edit
           className,
         )}
       >
-        <div className="zoom-media ratio-square">
+        <div className="zoom-media ratio-square rounded-lg">
           <SmartImage image={article.cover} />
         </div>
         <div className="grid min-w-0 gap-1.5">

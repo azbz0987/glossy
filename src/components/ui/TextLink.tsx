@@ -15,7 +15,7 @@ type TextLinkProps = {
 /** 밑줄이 그려지는 텍스트 링크. to → 내부, href → 외부(새 창) */
 export function TextLink({ to, href, children, arrow, className }: TextLinkProps) {
   const classes = cn(
-    'group inline-flex items-center gap-1.5 font-heading font-semibold text-fg transition-colors duration-150 hover:text-accent-fg',
+    'group inline-flex items-center gap-1.5 font-heading font-normal text-fg transition-colors duration-150 hover:text-accent-fg',
     className,
   )
   const label = <span className="link-draw pb-0.5">{children}</span>

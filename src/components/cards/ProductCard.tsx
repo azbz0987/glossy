@@ -2,7 +2,7 @@ import type { ProductSummary } from '@/types/content'
 import { cn } from '@/lib/cn'
 import { formatPrice } from '@/lib/format'
 import { SmartImage } from '@/components/ui/SmartImage'
-import { ChromeBadge } from '@/components/ui/ChromeBadge'
+import { Badge } from '@/components/ui/Badge'
 
 type ProductCardProps = {
   product: ProductSummary
@@ -25,12 +25,12 @@ export function ProductCard({ product, size = 'md', onQuickView, className }: Pr
 
   return (
     <article className={cn('group relative grid gap-4', className)}>
-      <div className={cn('gloss zoom-media relative bg-surface', ratio[size])}>
+      <div className={cn('gloss zoom-media relative rounded-xl bg-surface', ratio[size])}>
         <SmartImage image={product.image} className="absolute inset-0" sizes="(min-width:1024px) 33vw, 50vw" />
         <div className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
           <SmartImage image={product.hoverImage} sizes="(min-width:1024px) 33vw, 50vw" />
         </div>
-        <ChromeBadge className="absolute left-3 top-3 z-[2]">{product.collection}</ChromeBadge>
+        <Badge className="absolute left-3 top-3 z-[2]">{product.collection}</Badge>
         <ul
           aria-label={`${product.shades.length}개 셰이드`}
           className="absolute bottom-3 left-3 z-[2] flex translate-y-2 items-center gap-1.5 opacity-0 transition-[opacity,transform] duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
@@ -55,9 +55,9 @@ export function ProductCard({ product, size = 'md', onQuickView, className }: Pr
             <span className="sr-only"> 빠르게 보기</span>
           </button>
         </h3>
-        <p className="t-num font-heading text-sm font-semibold">{formatPrice(product.price)}</p>
+        <p className="t-num font-heading text-base">{formatPrice(product.price)}</p>
         <p className="t-caption col-span-2">
-          <span className="t-num">{product.shades.length}</span> shades · {product.categoryId.toUpperCase()}
+          <span className="t-num">{product.shades.length}</span> shades · <span className="capitalize">{product.categoryId}</span>
         </p>
       </div>
     </article>

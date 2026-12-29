@@ -5,24 +5,21 @@
    ========================================================================== */
 
 :root {
-  /* ---------- Primitive: brand ---------- */
-  --gl-pink: #ff2d8d;          /* Primary · Hot Pink */
-  --gl-orange: #ff5b35;        /* Primary · Electric Orange */
-  --gl-chrome: #c8c8d0;        /* Secondary · Chrome Silver */
-  --gl-black: #111111;         /* Secondary · Deep Black */
-  --gl-white: #ffffff;         /* Secondary · Pure White */
-  --gl-soft-pink: #ffd6e7;     /* Support · 섹션 리듬용 */
-  --gl-light-gray: #f2f2f2;    /* Support · 구획 */
-  --gl-pink-ink: #d4006a;      /* A11y · 흰 배경 위 작은 핑크 텍스트 (5.2:1) */
-  --gl-gray-ink: #6b6b73;      /* A11y · 흰 배경 위 보조 텍스트 (5.3:1) */
-  --gl-orange-deep: #f04a24;   /* Active (검정 글자 5.1:1) */
-  --gl-graphite: #1c1c1f;      /* 다크 서피스 */
-  --gl-line: #d9d9df;
-  --gl-line-dark: #333338;
+  /* ---------- Primitive: brand (히어로 사진에서 추출한 맑은 톤) ---------- */
+  --gl-pink: #d35d75;          /* Primary · Clear Rose — 큰 제목, 장식, 포커스 */
+  --gl-pink-ink: #bf4660;      /* Primary · 버튼 면, 작은 로즈 텍스트 (흰 글자 5:1) */
+  --gl-pink-deep: #a63850;     /* 버튼 호버·눌림 */
+  --gl-soft-pink: #fdecee;     /* Support · Blush — 작은 면적 */
+  --gl-cream: #f9efe5;         /* Support · 히어로 사진 배경과 같은 크림 */
+  --gl-ivory: #fdf9f5;         /* Support · 섹션 구획 */
+  --gl-white: #ffffff;         /* 기본 배경 */
+  --gl-black: #33282b;         /* 텍스트 · 부드러운 먹색 */
+  --gl-gray-ink: #706367;      /* 보조 텍스트 (흰 배경 5.7:1, 크림 5:1) */
+  --gl-line: #eae0dc;
 
   /* ---------- Semantic: default surface (light) ---------- */
   --bg: var(--gl-white);
-  --surface: var(--gl-light-gray);
+  --surface: var(--gl-ivory);
   --surface-raised: var(--gl-white);
   --fg: var(--gl-black);                 /* Text Primary */
   --fg-muted: var(--gl-gray-ink);        /* Text Secondary */
@@ -31,9 +28,9 @@
   --accent-fg: var(--gl-pink-ink);       /* 작은 강조 텍스트 */
   --border: var(--gl-line);
   --border-strong: var(--gl-black);
-  --hover: var(--gl-orange);             /* 인터랙티브 요소 호버 */
-  --hover-surface: var(--gl-light-gray); /* 리스트·고스트 호버 면 */
-  --active: var(--gl-orange-deep);       /* 눌림 */
+  --hover: var(--gl-pink-deep);          /* 인터랙티브 요소 호버 */
+  --hover-surface: var(--gl-ivory); /* 리스트·고스트 호버 면 */
+  --active: var(--gl-pink-deep);         /* 눌림 */
   --disabled: #e4e4e8;
   --disabled-fg: #9c9ca6;
   --success: #007a4d;                    /* 5.3:1 on white */
@@ -41,23 +38,22 @@
   --error: #d92d20;                      /* 4.9:1 on white */
   --error-soft: #ffe4e0;
   --focus: var(--gl-pink);
-  --overlay: rgb(17 17 17 / 0.72);
+  --overlay: rgb(51 40 43 / 0.45);
 
   /* Primary button (surface별로 재정의) */
-  --btn-bg: var(--gl-pink);
-  --btn-fg: var(--gl-black);
-  --btn-hover-bg: var(--gl-orange);
-  --btn-hover-fg: var(--gl-black);
-  --btn-active-bg: var(--gl-orange-deep);
+  --btn-bg: var(--gl-pink-ink);
+  --btn-fg: var(--gl-white);
+  --btn-hover-bg: var(--gl-pink-deep);
+  --btn-hover-fg: var(--gl-white);
+  --btn-active-bg: var(--gl-pink-deep);
 
-  /* ---------- Chrome material ---------- */
-  --chrome-gradient: linear-gradient(135deg, #f6f6f9 0%, #a7a7b2 42%, #eeeef2 58%, #8d8d99 100%);
+  /* ---------- Gloss ---------- */
   --gloss-highlight: linear-gradient(100deg, transparent 0%, rgb(255 255 255 / 0.7) 50%, transparent 100%);
 
   /* ---------- Typography ---------- */
-  --ff-display: 'Bebas Neue', 'Arial Narrow', Impact, sans-serif;
-  --ff-heading: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
-  --ff-body: 'Inter Variable', 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+  --ff-display: 'Outfit Variable', Outfit, 'Pretendard Variable', system-ui, sans-serif;
+  --ff-heading: 'Outfit Variable', Outfit, 'Pretendard Variable', system-ui, sans-serif;
+  --ff-body: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
   --ff-ko: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
 
   /* ---------- Spacing (4px base) ---------- */
@@ -116,33 +112,13 @@
 }
 
 /* ---------- Surfaces: 섹션 배경 전략 ---------- */
-[data-surface='dark'] {
-  --bg: var(--gl-black); --surface: var(--gl-graphite); --surface-raised: var(--gl-graphite);
-  --fg: var(--gl-white); --fg-muted: var(--gl-chrome); --fg-inverse: var(--gl-black);
-  --accent: var(--gl-pink); --accent-fg: var(--gl-pink);
-  --border: var(--gl-line-dark); --border-strong: var(--gl-white);
-  --hover-surface: var(--gl-graphite); --disabled: #2a2a2e; --disabled-fg: #6b6b73;
+[data-surface='cream'] {
+  --bg: var(--gl-cream); --surface: var(--gl-white);
+  --accent-fg: #ab3a53; --border: #e6d8cb; --hover-surface: rgb(255 255 255 / 0.6);
 }
-[data-surface='pink'] {
-  --bg: var(--gl-pink); --surface: var(--gl-white); --surface-raised: var(--gl-white);
-  --fg: var(--gl-black); --fg-muted: var(--gl-black); --fg-inverse: var(--gl-white);
-  --accent: var(--gl-black); --accent-fg: var(--gl-black);
-  --border: rgb(17 17 17 / 0.3); --border-strong: var(--gl-black);
-  --hover: var(--gl-black); --hover-surface: rgb(255 255 255 / 0.35); --focus: var(--gl-black);
-  --btn-bg: var(--gl-black); --btn-fg: var(--gl-white); --btn-hover-bg: var(--gl-white); --btn-hover-fg: var(--gl-black); --btn-active-bg: #2a2a2e;
+[data-surface='ivory'] { --bg: var(--gl-ivory); --surface: var(--gl-white); --hover-surface: var(--gl-white); }
+[data-surface='blush'] {
+  --bg: var(--gl-soft-pink); --surface: var(--gl-white); --fg-muted: #6b5b60;
+  --border: #f1d3d8; --hover-surface: rgb(255 255 255 / 0.6);
 }
-[data-surface='orange'] {
-  --bg: var(--gl-orange); --surface: var(--gl-white); --surface-raised: var(--gl-white);
-  --fg: var(--gl-black); --fg-muted: var(--gl-black); --fg-inverse: var(--gl-white);
-  --accent: var(--gl-black); --accent-fg: var(--gl-black);
-  --border: rgb(17 17 17 / 0.3); --border-strong: var(--gl-black);
-  --hover: var(--gl-black); --hover-surface: rgb(255 255 255 / 0.35); --focus: var(--gl-black);
-  --btn-bg: var(--gl-black); --btn-fg: var(--gl-white); --btn-hover-bg: var(--gl-white); --btn-hover-fg: var(--gl-black); --btn-active-bg: #2a2a2e;
-}
-[data-surface='soft'] {
-  --bg: var(--gl-soft-pink); --surface: var(--gl-white); --surface-raised: var(--gl-white);
-  --fg-muted: #55555d; --accent-fg: #b0005a;
-  --border: rgb(17 17 17 / 0.16); --hover-surface: var(--gl-white);
-}
-[data-surface='gray'] { --bg: var(--gl-light-gray); --surface: var(--gl-white); }
 [data-surface] { background-color: var(--bg); color: var(--fg); }

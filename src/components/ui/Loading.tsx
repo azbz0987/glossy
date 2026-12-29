@@ -25,7 +25,7 @@ export function Loading({ variant = 'inline', label = 'Loading', className }: Lo
         <div className="grid justify-items-center gap-5">
           <span
             aria-hidden="true"
-            className="chrome grid size-20 place-items-center rounded-full font-display text-5xl leading-none [animation:gl-pulse_1.2s_var(--ease-io)_infinite]"
+            className="pearl grid size-20 place-items-center rounded-full font-display text-5xl leading-none [animation:gl-pulse_1.2s_var(--ease-io)_infinite]"
           >
             G
           </span>

@@ -4,12 +4,11 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import type { ProductDetail } from '@/types/content'
 import { COLLECTIONS, FEATURED_PRODUCTS } from '@/data/home'
 import { Button } from '@/components/ui/Button'
-import { GlossHeart } from '@/components/ui/GlossHeart'
 import { RevealLines } from '@/components/ui/RevealLines'
 import { ProductCard } from '@/components/cards/ProductCard'
 import { ProductModal } from '@/components/overlays/ProductModal'
 
-const { lipstick, powder, mascara, pigment, nail } = FEATURED_PRODUCTS
+const { lipstick, blush, gloss, shadow, nail } = FEATURED_PRODUCTS
 
 /** 대표 컬렉션: 서로 다른 비율의 카드를 좌우 두 단에 어긋나게 배치 */
 export function FeaturedCollectionSection() {
@@ -23,17 +22,16 @@ export function FeaturedCollectionSection() {
             <h2 id="featured-title" data-reveal="lines" className="t-h1">
               <RevealLines lines={['Featured', 'collection']} lineClassName={[undefined, 'text-accent']} />
             </h2>
-            <p data-reveal="fade" className="t-body-lg max-w-[36ch]">
-              색 하나에서 시작한 네 개의 컬렉션. 질감과 온도, 소리까지 다르게 만들었습니다.
+            <p data-reveal="fade" className="t-body-lg max-w-[36ch] text-balance">
+              물기, 혈색, 윤기, 살결에서 하나씩 가져온 네 가지 컬렉션
             </p>
-            <ul data-reveal="fade" className="border-t-2 border-line-strong">
+            <ul data-reveal="fade" className="border-t border-line-strong">
               {COLLECTIONS.map((c) => (
                 <li key={c.id}>
                   <Link
                     to={`/collection?collection=${c.id}`}
                     className="group flex min-h-14 items-center gap-4 border-b border-line py-3 transition-[background-color,padding] duration-300 ease-out hover:bg-hover-surface hover:px-3"
                   >
-                    <GlossHeart tone={c.heart} className="size-8 transition-[rotate,scale] duration-300 ease-out group-hover:-rotate-12 group-hover:scale-110" />
                     <span className="t-h4">{c.name}</span>
                     <span className="t-caption ml-auto hidden text-right md:block">{c.note}</span>
                     <ArrowUpRight
@@ -53,14 +51,14 @@ export function FeaturedCollectionSection() {
 
           <div className="grid grid-cols-2 items-start gap-x-[var(--grid-gap)] gap-y-10 md:grid-cols-7">
             <div data-reveal="fade" className="col-span-2 md:col-span-4">
-              <ProductCard product={powder} size="md" onQuickView={() => setProduct(powder)} />
+              <ProductCard product={blush} size="md" onQuickView={() => setProduct(blush)} />
             </div>
             <div className="col-span-2 grid grid-cols-2 items-start gap-[var(--grid-gap)] md:col-span-3 md:grid-cols-1 md:gap-10 md:pt-24">
               <div data-reveal="fade">
-                <ProductCard product={mascara} size="sm" onQuickView={() => setProduct(mascara)} />
+                <ProductCard product={gloss} size="sm" onQuickView={() => setProduct(gloss)} />
               </div>
               <div data-reveal="fade" className="max-md:pt-10">
-                <ProductCard product={pigment} size="sm" onQuickView={() => setProduct(pigment)} />
+                <ProductCard product={shadow} size="sm" onQuickView={() => setProduct(shadow)} />
               </div>
             </div>
           </div>

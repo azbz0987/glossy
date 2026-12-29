@@ -1,6 +1,6 @@
 # GLOSSY Design System v0.1
 
-> Bold Beauty × Futuristic Editorial
+> Clean & Clear Beauty
 > 살아 있는 문서: `npm run dev` → http://localhost:5173/styleguide
 > 값의 단일 출처: `src/styles/tokens.css`
 
@@ -14,7 +14,7 @@ src/
 ├─ components/
 │  ├─ layout/           Header, Navigation, MobileNavigation, Footer, Logo
 │  ├─ ui/               Button, TextLink, SectionTitle, SearchBar, FilterTab,
-│  │                    CategoryButton, Loading, EmptyState, SmartImage, ChromeBadge
+│  │                    CategoryButton, Loading, EmptyState, SmartImage, Badge
 │  ├─ cards/            ProductCard, EditorialCard
 │  └─ overlays/         ProductModal
 ├─ hooks/               useFocusTrap, useLockBodyScroll, useScrollHeader
@@ -27,7 +27,7 @@ src/
 │  ├─ base.css          리셋, 포커스, reduced-motion
 │  ├─ typography.css    .t-display ~ .t-label, .t-num
 │  ├─ layout.css        .page-grid, .grid-12, 비대칭 프리셋, 비율
-│  └─ effects.css       Gloss Sweep, 크롬, 링크 밑줄, 줌, 눌림, shimmer
+│  └─ effects.css       Gloss Sweep, 펄 라벨, 링크 밑줄, 줌, 눌림, shimmer
 ├─ types/content.ts
 └─ assets/placeholders/ 임시 SVG (STEP 04에서 실제 사진으로 교체)
 ```
@@ -39,42 +39,41 @@ src/
 
 ## 1. Color Tokens
 
-### 원시 토큰
+### 원시 토큰 (히어로 사진에서 추출)
 | Token | Hex | 역할 |
 |---|---|---|
-| `--gl-pink` | #FF2D8D | Primary · 키 비주얼, 버튼 |
-| `--gl-orange` | #FF5B35 | Primary · 호버, 임팩트 섹션 |
-| `--gl-chrome` | #C8C8D0 | Secondary · 배지, 장식 |
-| `--gl-black` | #111111 | Secondary · 텍스트, 다크 섹션 |
-| `--gl-white` | #FFFFFF | Secondary · 기본 배경 |
-| `--gl-soft-pink` | #FFD6E7 | 섹션 리듬 |
-| `--gl-light-gray` | #F2F2F2 | 구획, 서피스 |
-| `--gl-pink-ink` | #D4006A | 흰 배경 위 작은 핑크 텍스트 (5.2:1) |
-| `--gl-gray-ink` | #6B6B73 | 흰 배경 위 보조 텍스트 (5.3:1) |
+| `--gl-pink` | #D35D75 | Primary · 큰 제목, 장식, 포커스 |
+| `--gl-pink-ink` | #BF4660 | Primary · 버튼 면, 작은 로즈 텍스트 |
+| `--gl-pink-deep` | #A63850 | 버튼 호버·눌림 |
+| `--gl-soft-pink` | #FDECEE | Support · 작은 면적 |
+| `--gl-cream` | #F9EFE5 | Support · 히어로, 푸터 |
+| `--gl-ivory` | #FDF9F5 | Support · 섹션 구획, 서피스 |
+| `--gl-white` | #FFFFFF | 기본 배경 |
+| `--gl-black` | #33282B | 텍스트 |
+| `--gl-gray-ink` | #706367 | 보조 텍스트 |
 
 ### 시맨틱 토큰 (Light 기준)
 | 이름 | 변수 | Tailwind | 값 |
 |---|---|---|---|
 | Background | `--bg` | `bg-bg` | #FFFFFF |
-| Surface | `--surface` | `bg-surface` | #F2F2F2 |
-| Text Primary | `--fg` | `text-fg` | #111111 |
-| Text Secondary | `--fg-muted` | `text-fg-muted` | #6B6B73 |
-| Accent text | `--accent-fg` | `text-accent-fg` | #D4006A |
-| Border | `--border` | `border-line` | #D9D9DF |
-| Border strong | `--border-strong` | `border-line-strong` | #111111 |
-| Hover | `--hover` | `bg-hover` | #FF5B35 |
-| Hover surface | `--hover-surface` | `bg-hover-surface` | #F2F2F2 |
-| Active | `--active` | `bg-active` | #F04A24 |
+| Surface | `--surface` | `bg-surface` | #FDF9F5 |
+| Text Primary | `--fg` | `text-fg` | #33282B |
+| Text Secondary | `--fg-muted` | `text-fg-muted` | #706367 |
+| Accent text | `--accent-fg` | `text-accent-fg` | #BF4660 |
+| Border | `--border` | `border-line` | #EAE0DC |
+| Border strong | `--border-strong` | `border-line-strong` | #33282B |
+| Hover | `--hover` | `bg-hover` | #A63850 |
+| Hover surface | `--hover-surface` | `bg-hover-surface` | #FDF9F5 |
+| Active | `--active` | `bg-active` | #A63850 |
 | Disabled | `--disabled` / `--disabled-fg` | `bg-disabled` | #E4E4E8 / #9C9CA6 |
 | Success | `--success` / `--success-soft` | `text-success` | #007A4D / #DFF5EA |
 | Error | `--error` / `--error-soft` | `text-error` | #D92D20 / #FFE4E0 |
-| Focus | `--focus` | — | #FF2D8D |
+| Focus | `--focus` | — | #D35D75 |
 
 ### Surface 테마
-섹션에 `data-surface="light | soft | gray | dark | pink | orange"` → 시맨틱 토큰 전체 전환.
-- 핑크·오렌지 면: 글자·보조 텍스트·포커스 링 모두 검정, Primary 버튼은 검정 → 호버 흰색
-- 다크 면: 보조 텍스트 크롬(11.3:1), 강조 텍스트 핫핑크(5.4:1)
-- 소프트 면: 보조 텍스트 #55555D, 강조 텍스트 #B0005A (AA 보정)
+섹션에 `data-surface="light | cream | ivory | blush"` → 시맨틱 토큰 전체 전환.
+- 흰색이 기본, 크림은 히어로·푸터, 아이보리는 에디토리얼, 블러시는 작은 강조 면
+- 로즈는 제목·버튼 등 한 화면에 한두 곳만 사용
 
 ---
 
@@ -82,25 +81,23 @@ src/
 
 | 서체 | 클래스 | 용도 | 금지 |
 |---|---|---|---|
-| Bebas Neue | `font-display` | 영문 대형 제목 Display·H1·H2 (대문자) | 한글, 본문 |
-| Space Grotesk | `font-heading` | H3·H4, 라벨, 버튼, 내비, 가격 | 긴 본문 |
-| Inter | `font-body` | 영문 본문, 숫자·데이터 | 대형 디스플레이 |
-| Pretendard | `font-ko` | 한글 본문(Inter 스택 폴백), 한글 제목 800 | 영문 대형 제목 |
+| Outfit | `font-display / font-heading` | 영문 제목 · 라벨 · 버튼 · 내비 · 가격 | 한글, 긴 본문 |
+| Pretendard | `font-body / font-ko` | 본문 · 한글 제목 · 숫자 (.t-num) | 영문 대형 제목 |
 
-| 단계 | 클래스 | 서체·굵기 | 크기 (360→1440) | 행간 | 자간 |
+| 단계 | 클래스 | 서체·굵기 | 크기 (360→1440+) | 행간 | 자간 |
 |---|---|---|---|---|---|
-| Display | `.t-display` | Bebas 400 | 88 → 280 | 0.85 | 0 |
-| H1 | `.t-h1` | Bebas 400 | 56 → 160 | 0.88 | 0.005em |
-| H2 | `.t-h2` | Bebas 400 | 44 → 96 | 0.92 | 0.01em |
-| H3 | `.t-h3` | Space Grotesk 700 | 26 → 40 | 1.1 | -0.02em |
-| H4 | `.t-h4` | Space Grotesk 600 | 20 → 24 | 1.25 | -0.01em |
-| Body Large | `.t-body-lg` | Inter/Pretendard 400 | 17 → 20 | 1.6 | -0.005em |
-| Body | `.t-body` | Inter/Pretendard 400 | 15 → 16 | 1.7 | -0.003em (KO -0.01em) |
-| Caption | `.t-caption` | Inter 400 | 13 | 1.45 | 0.01em |
-| Label | `.t-label` | Space Grotesk 600 | 12 | 1.2 | 0.14em, 대문자 |
+| Display | `.t-display` | Outfit 300 | 48 → 152 | 1 | -0.04em |
+| H1 | `.t-h1` | Outfit 300 | 44 → 96 | 1.04 | -0.035em |
+| H2 | `.t-h2` | Outfit 300 | 34 → 64 | 1.1 | -0.03em |
+| H3 | `.t-h3` | Outfit 400 | 24 → 34 | 1.2 | -0.02em |
+| H4 | `.t-h4` | Outfit 400 | 20 → 24 | 1.3 | -0.01em |
+| Body Large | `.t-body-lg` | Pretendard 400 | 17 → 20 | 1.6 | -0.005em |
+| Body | `.t-body` | Pretendard 400 | 16 → 18 | 1.7 | -0.003em (KO -0.01em) |
+| Caption | `.t-caption` | Pretendard 400 | 15 | 1.5 | 0.01em |
+| Label | `.t-label` | Outfit 400 | 15 | 1.3 | 0 |
 
 - 숫자·데이터: `.t-num` (tabular-nums) — 가격, 개수, 날짜
-- 한글 제목: `.t-ko-heading` (Pretendard 800, -0.03em, keep-all)
+- 한글 제목: `.t-ko-heading` (Pretendard 500, -0.03em, keep-all)
 
 ---
 
@@ -162,7 +159,7 @@ Tailwind 기본 `sm`, `2xl`은 비활성화.
 | Loading | ui/Loading | `variant: inline·card·page` | `role="status"` |
 | Empty State | ui/EmptyState | `title`, `description`, `action`, `suggestions` | `role="status"` |
 | (보조) SmartImage | ui/SmartImage | `image`, `priority` | 로딩 실패 대체 이미지, CLS 방지 |
-| (보조) ChromeBadge | ui/ChromeBadge | children | — |
+| (보조) Badge | ui/Badge | children | — |
 
 ---
 
@@ -170,7 +167,7 @@ Tailwind 기본 `sm`, `2xl`은 비활성화.
 
 | 요소 | Hover | Active | Focus | 시간 |
 |---|---|---|---|---|
-| Primary button | 핑크 → 오렌지 + Gloss Sweep | Active 색 + scale 0.97 | 3px 링, offset 3 | 300ms / sweep 600ms |
+| Primary button | 로즈 → 딥 로즈 + Gloss Sweep | Active 색 + scale 0.97 | 3px 링, offset 3 | 300ms / sweep 600ms |
 | Secondary button | 배경·글자 반전 | scale 0.97 | 동일 | 300ms |
 | Text link | 밑줄 드로잉 + Accent 색 | — | 밑줄 고정 + 링 | 300ms |
 | Card | 이미지 교체 + 1.04 확대 + 셰이드 칩 | — | 카드 전체 링 | 300/600ms |
@@ -205,10 +202,3 @@ Tailwind 기본 `sm`, `2xl`은 비활성화.
 - 대형 타이틀: `RevealLines` + 조상에 `data-reveal="lines"`
 - 마스크 + 패럴랙스 이미지: `ParallaxImage` (비율은 className)
 - '동작 줄이기' 설정에서는 GSAP 모션을 만들지 않고 콘텐츠를 바로 표시
-
-## 광택 하트 아이콘
-
-`GlossHeart` · `public/assets/icons/heart-{chrome,coral,silver,pink}.webp` (224px, 화면에서는 112px 이하로 사용)
-
-- 사용처: 홈 컬렉션 목록 4개, 트렌드 제목 옆 1개. 포인트용이라 한 화면에 여러 곳 쓰지 않음
-- 출처: 직접 제공, 원작자·라이선스 미확인. 테두리 자국을 다듬고 코랄·핑크는 색을 살짝 보정함

@@ -1,33 +1,28 @@
 /* ==========================================================================
    Typography scale
-   Bebas Neue   → Display · H1 · H2  (영문 대문자 전용)
-   Space Grotesk→ H3 · H4 · Label · 버튼 · 내비
-   Inter        → 영문 본문 · 숫자/데이터 (tabular-nums)
-   Pretendard   → 한글 본문 (Inter 폴백으로 자동 적용) · 한글 제목
+   Outfit     → 영문 제목 · 라벨 · 버튼 · 내비 (가늘고 둥근 산세리프, 문장형 표기)
+   Pretendard → 본문 · 한글 제목 · 숫자/데이터 (tabular-nums)
    ========================================================================== */
 @layer components {
   .t-display {
-    font-family: var(--ff-display); font-weight: 400;
-    font-size: clamp(5.5rem, 16vw, 17.5rem); line-height: 0.85; letter-spacing: 0;
-    text-transform: uppercase;
+    font-family: var(--ff-display); font-weight: 300;
+    font-size: clamp(3rem, 9vw, 9.5rem); line-height: 1; letter-spacing: -0.04em;
   }
   .t-h1 {
-    font-family: var(--ff-display); font-weight: 400;
-    font-size: clamp(3.5rem, 9vw, 10rem); line-height: 0.88; letter-spacing: 0.005em;
-    text-transform: uppercase;
+    font-family: var(--ff-display); font-weight: 300;
+    font-size: clamp(2.75rem, 5.8vw, 6rem); line-height: 1.04; letter-spacing: -0.035em;
   }
   .t-h2 {
-    font-family: var(--ff-display); font-weight: 400;
-    font-size: clamp(2.75rem, 5.6vw, 6rem); line-height: 0.92; letter-spacing: 0.01em;
-    text-transform: uppercase;
+    font-family: var(--ff-display); font-weight: 300;
+    font-size: clamp(2.125rem, 3.8vw, 4rem); line-height: 1.1; letter-spacing: -0.03em;
   }
   .t-h3 {
-    font-family: var(--ff-heading); font-weight: 700;
-    font-size: clamp(1.625rem, 1.1rem + 1.6vw, 2.5rem); line-height: 1.1; letter-spacing: -0.02em;
+    font-family: var(--ff-heading); font-weight: 400;
+    font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.125rem); line-height: 1.2; letter-spacing: -0.02em;
   }
   .t-h4 {
-    font-family: var(--ff-heading); font-weight: 600;
-    font-size: clamp(1.25rem, 1.05rem + 0.5vw, 1.5rem); line-height: 1.25; letter-spacing: -0.01em;
+    font-family: var(--ff-heading); font-weight: 400;
+    font-size: clamp(1.25rem, 1.05rem + 0.5vw, 1.5rem); line-height: 1.3; letter-spacing: -0.01em;
   }
   .t-body-lg {
     font-family: var(--ff-body); font-weight: 400;
@@ -35,19 +30,19 @@
   }
   .t-body {
     font-family: var(--ff-body); font-weight: 400;
-    font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem); line-height: 1.7; letter-spacing: -0.003em;
+    font-size: clamp(1rem, 0.96rem + 0.18vw, 1.125rem); line-height: 1.7; letter-spacing: -0.003em;
   }
   .t-caption {
     font-family: var(--ff-body); font-weight: 400;
-    font-size: 0.8125rem; line-height: 1.45; letter-spacing: 0.01em; color: var(--fg-muted);
+    font-size: 0.9375rem; line-height: 1.5; letter-spacing: 0.01em; color: var(--fg-muted);
   }
   .t-label {
-    font-family: var(--ff-heading); font-weight: 600;
-    font-size: 0.75rem; line-height: 1.2; letter-spacing: 0.14em; text-transform: uppercase;
+    font-family: var(--ff-heading); font-weight: 400;
+    font-size: 0.9375rem; line-height: 1.3; letter-spacing: 0;
   }
-  /* 한글 제목: Bebas는 한글 미지원 → Pretendard 800 */
+  /* 한글 제목 */
   .t-ko-heading {
-    font-family: var(--ff-ko); font-weight: 800;
+    font-family: var(--ff-ko); font-weight: 500;
     font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem); line-height: 1.2; letter-spacing: -0.03em;
     word-break: keep-all;
   }

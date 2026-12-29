@@ -13,7 +13,7 @@ const PAGES = ['Home', 'Collection', 'Product Detail', 'Editorial', 'Editorial D
 const ratios = (i) => Object.entries(i.variants).map(([k, v]) => `${k} ${v.ratio}`).join('<br>')
 const status = (i) => (i.caution ? `⚠ 확인 완료 · ${i.caution}` : `✅ ${i.source.license}`)
 const row = (i) =>
-  `| \`${i.folder}/${i.name}\` | ${i.slot} | ${ratios(i)} | ${i.pages.join(', ')} | ${i.decorative ? '(장식, alt 없음)' : i.alt} | [${i.source.provider}](${i.source.page}) · ${i.source.author} | ${status(i)} |`
+  `| \`${i.folder}/${i.name}\` | ${i.slot} | ${ratios(i)} | ${i.pages.join(', ')} | ${i.decorative ? '(장식, alt 없음)' : i.alt} | ${i.source.page ? `[${i.source.provider}](${i.source.page})` : i.source.provider} · ${i.source.author} | ${status(i)} |`
 
 const files = items.reduce((n, i) => n + Object.values(i.variants).reduce((m, v) => m + v.files.length * 2, 0), 0)
 let md = `# GLOSSY 이미지 매핑 문서 (STEP 03)
@@ -23,7 +23,7 @@ let md = `# GLOSSY 이미지 매핑 문서 (STEP 03)
 
 - 총 **${items.length}장** · 출력 파일 **${files}개** (AVIF + WebP, 크롭·폭별)
 - 출처: Unsplash ${items.filter((i) => i.source.provider === 'Unsplash').length}장 · Pexels ${items.filter((i) => i.source.provider === 'Pexels').length}장
-- 라이선스 주의 ${items.filter((i) => i.caution).length}장 (실존 브랜드 로고 노출)
+- 라이선스 주의 ${items.filter((i) => i.caution).length}장 (로고 노출 또는 출처 미확인)
 
 ## 페이지별 사용 수
 

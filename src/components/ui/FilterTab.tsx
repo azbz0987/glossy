@@ -59,7 +59,7 @@ export function FilterTab({ items, value, onChange, label, controls, className }
             onClick={() => onChange(item.id)}
             onKeyDown={(e) => onKeyDown(e, index)}
             className={cn(
-              'relative flex min-h-12 shrink-0 items-center gap-1.5 font-heading text-sm font-semibold uppercase tracking-[0.1em] transition-colors duration-150',
+              'relative flex min-h-12 shrink-0 items-center gap-1.5 font-heading text-base transition-colors duration-150',
               selected ? 'text-fg' : 'text-fg-muted hover:text-fg',
             )}
           >

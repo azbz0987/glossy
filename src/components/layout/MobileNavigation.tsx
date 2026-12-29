@@ -17,7 +17,7 @@ type MobileNavigationProps = {
 
 /**
  * 모바일·태블릿 풀스크린 메뉴
- * - 검정 패널이 위에서 내려오고 링크가 순차 등장
+ * - 크림 패널이 위에서 내려오고 링크가 순차 등장
  * - 포커스 트랩, ESC, 라우트 이동 시 자동 닫힘
  */
 export function MobileNavigation({ open, onClose, id }: MobileNavigationProps) {
@@ -43,7 +43,7 @@ function Panel({ id, onClose }: { id: string; onClose: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-label="메뉴"
-      data-surface="dark"
+      data-surface="cream"
       className="fixed inset-0 z-[var(--z-overlay)] flex flex-col overflow-y-auto"
       initial={{ clipPath: 'inset(0 0 100% 0)' }}
       animate={{ clipPath: 'inset(0 0 0% 0)' }}
@@ -76,12 +76,12 @@ function Panel({ id, onClose }: { id: string; onClose: () => void }) {
                 end={item.to === '/'}
                 className={({ isActive }) =>
                   cn(
-                    'group flex items-baseline gap-4 py-1 font-display text-[clamp(3.5rem,14vw,6.5rem)] uppercase leading-[0.95] transition-colors duration-150',
-                    isActive ? 'text-pink' : 'text-paper hover:text-pink',
+                    'group flex items-baseline gap-4 py-1 font-display text-[clamp(2.5rem,11vw,4.5rem)] font-light leading-[1.15] tracking-[-0.03em] transition-colors duration-150',
+                    isActive ? 'text-accent' : 'text-fg hover:text-accent',
                   )
                 }
               >
-                <span className="t-num font-heading text-sm font-semibold text-chrome">0{i + 1}</span>
+                <span className="t-num font-heading text-sm tracking-normal text-fg-muted">0{i + 1}</span>
                 {item.label}
               </NavLink>
             </motion.li>

@@ -11,7 +11,7 @@ import { CategoryButton } from '@/components/ui/CategoryButton'
 import { Loading } from '@/components/ui/Loading'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { SmartImage } from '@/components/ui/SmartImage'
-import { ChromeBadge } from '@/components/ui/ChromeBadge'
+import { Badge } from '@/components/ui/Badge'
 import { ProductCard } from '@/components/cards/ProductCard'
 import { EditorialCard } from '@/components/cards/EditorialCard'
 import { ProductModal } from '@/components/overlays/ProductModal'
@@ -66,7 +66,7 @@ export default function Styleguide() {
 
 function Hero() {
   return (
-    <section data-surface="dark" className="relative overflow-hidden pb-16 pt-[calc(var(--header-h)+3rem)] md:pb-24">
+    <section data-surface="cream" className="relative overflow-hidden pb-16 pt-[calc(var(--header-h)+3rem)] md:pb-24">
       <div className="container-gl grid gap-10">
         <p className="t-label flex flex-wrap gap-x-4 gap-y-2 text-fg-muted">
           <span>Step 02</span>
@@ -78,12 +78,12 @@ function Hero() {
         <h1 className="t-display">
           Design
           <br />
-          <span className="text-pink">System</span>
+          <span className="text-accent">System</span>
         </h1>
         <div className="grid gap-8 border-t border-line pt-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <p className="t-body-lg max-w-[52ch] text-fg-muted">
-            Bold Beauty × Futuristic Editorial. 토큰은 CSS 변수 한 곳에서 관리하고, Tailwind는 그 변수를 참조해요. 섹션에
-            <code className="mx-1 font-heading text-paper">data-surface</code>만 바꾸면 모든 컴포넌트가 배경에 맞게 색을 바꿔요.
+            Clean & Clear Beauty. 토큰은 CSS 변수 한 곳에서 관리하고, Tailwind는 그 변수를 참조해요. 섹션에
+            <code className="mx-1 font-heading text-accent-fg">data-surface</code>만 바꾸면 모든 컴포넌트가 배경에 맞게 색을 바꿔요.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button href="#components" icon={<ArrowRight className="size-4" />}>
@@ -174,7 +174,7 @@ function ColorSection() {
               className="flex min-h-48 flex-col justify-end gap-1 p-4 md:min-h-56"
               style={{ background: c.hex, color: c.dark ? '#fff' : '#111' }}
             >
-              <span className="font-display text-3xl uppercase leading-none">{c.name}</span>
+              <span className="font-display text-3xl leading-none">{c.name}</span>
               <span className="t-num font-heading text-sm font-semibold">{c.hex}</span>
               <span className="font-heading text-xs opacity-85">{c.token}</span>
               <span className="text-xs leading-snug opacity-85">{c.role}</span>
@@ -196,13 +196,13 @@ function ColorSection() {
         />
       </Block>
 
-      <Block title="Surfaces" note="data-surface 하나로 텍스트·테두리·버튼·포커스 색이 함께 전환. 핑크·오렌지 면의 글자는 항상 검정">
+      <Block title="Surfaces" note="data-surface 하나로 텍스트·테두리·버튼·포커스 색이 함께 전환">
         <div className="grid gap-px border-2 border-line-strong bg-line-strong sm:grid-cols-2 lg:grid-cols-5">
           {SURFACES.map((s) => (
             <div key={s.id} data-surface={s.id} className="grid content-between gap-8 p-5">
               <div className="grid gap-2">
                 <p className="t-label text-fg-muted">{s.note}</p>
-                <p className="font-display text-5xl uppercase leading-none">{s.label}</p>
+                <p className="font-display text-5xl leading-none">{s.label}</p>
                 <p className="text-sm text-fg-muted">보조 텍스트 · Secondary</p>
                 <p className="text-sm font-semibold text-accent-fg">Accent text</p>
               </div>
@@ -236,9 +236,9 @@ function TypographySection() {
     <DocSection
       id="typography"
       index="02"
-      surface="soft"
+      surface="ivory"
       title="Typography"
-      description="4개 서체를 역할로 분리. 영문 대형 제목은 Bebas Neue, UI·숫자 라벨은 Space Grotesk, 본문은 Inter + Pretendard 스택."
+      description="2개 서체를 역할로 분리. 영문 제목과 UI는 Outfit, 본문과 한글은 Pretendard."
     >
       <Block title="Font roles">
         <Table
@@ -273,7 +273,7 @@ function TypographySection() {
           <div className="grid content-start gap-3 bg-paper p-6">
             <p className="t-label text-gray-ink">영문 대형 제목</p>
             <p className="t-h2">Chrome lids</p>
-            <p className="t-caption">Bebas Neue · 대문자 · 한글 사용 금지</p>
+            <p className="t-caption">Outfit 300 · 문장형 표기</p>
           </div>
           <div className="grid content-start gap-3 bg-paper p-6">
             <p className="t-label text-gray-ink">한글 제목 · 본문</p>
@@ -322,7 +322,7 @@ function GridSection() {
     <DocSection
       id="grid"
       index="04"
-      surface="gray"
+      surface="ivory"
       title="Grid"
       description="Mobile 4 · Tablet 8 · Laptop 이상 12컬럼. 이름 붙은 라인(.page-grid)으로 본문 폭과 풀블리드를 한 그리드 안에서 처리하고, 비대칭 프리셋으로 에디토리얼 구성을 지원."
     >
@@ -350,7 +350,7 @@ function GridSection() {
             <div className="grid place-items-center bg-paper p-6 font-display text-3xl lg:self-end lg:py-16">4 col · offset</div>
           </div>
           <div className="grid-12 overlap gap-y-4">
-            <div className="ratio-wide grid place-items-start bg-orange p-4 font-display text-3xl">Image 7 col</div>
+            <div className="ratio-wide grid place-items-start bg-soft p-4 font-display text-3xl">Image 7 col</div>
             <div className="grid gap-2 bg-paper p-6 shadow-[8px_8px_0_var(--gl-black)] lg:p-10">
               <p className="t-label">.overlap</p>
               <p className="t-h3">이미지 위로 겹치는 텍스트 블록</p>
@@ -372,7 +372,7 @@ function GridSection() {
         <ul className="grid grid-cols-3 items-end gap-3 md:grid-cols-7">
           {RATIOS.map((r) => (
             <li key={r.cls} className="grid gap-2">
-              <div className={cn(r.cls, 'grid place-items-center bg-chrome font-display text-2xl')}>{r.label}</div>
+              <div className={cn(r.cls, 'grid place-items-center bg-cream font-display text-2xl')}>{r.label}</div>
               <p className="t-caption">
                 <Code>.{r.cls}</Code>
                 <br />
@@ -415,7 +415,7 @@ function BreakpointSection() {
                 {b.prefix}
                 {active && <span className="rounded-full bg-ink px-2 py-1 text-[0.625rem] text-paper">Now</span>}
               </p>
-              <p className="font-display text-5xl uppercase leading-none">{b.name}</p>
+              <p className="font-display text-5xl leading-none">{b.name}</p>
               <p className="t-num font-heading font-semibold">{b.range}px</p>
               <p className="text-sm">
                 <span className="t-num">{b.cols}</span> cols · gutter {b.gutter}
@@ -604,7 +604,7 @@ function ComponentSection() {
 
       <Block title="Empty state">
         <EmptyState
-          suggestions={['Wet look', 'Orange', 'Chrome']}
+          suggestions={['Wet look', 'Blush', 'Tint']}
           onSuggestion={(k) => setEmptyMessage(`'${k}' 검색 실행`)}
           action={{ label: 'Reset filters', onClick: () => setEmptyMessage('필터 초기화') }}
         />
@@ -617,9 +617,9 @@ function ComponentSection() {
             <SmartImage image={BROKEN_IMAGE} className="absolute inset-0" />
           </div>
           <div className="flex flex-wrap content-start gap-2">
-            <ChromeBadge>Issue 01</ChromeBadge>
-            <ChromeBadge>Chrome Lacquer</ChromeBadge>
-            <ChromeBadge>New</ChromeBadge>
+            <Badge>Issue 01</Badge>
+            <Badge>Chrome Lacquer</Badge>
+            <Badge>New</Badge>
           </div>
         </div>
       </Block>
@@ -636,7 +636,7 @@ function InteractionSection() {
     <DocSection
       id="interaction"
       index="07"
-      surface="dark"
+      surface="cream"
       title="Interaction rules"
       description="같은 종류의 요소는 같은 방식으로 반응. 호버 효과는 마우스 기기(hover: hover)에서만, 포커스는 키보드 사용 시에만 표시."
     >
@@ -662,11 +662,11 @@ function InteractionSection() {
       <Block title="Library split" note="STEP 01 결정 사항">
         <div className="grid gap-px border border-line bg-line md:grid-cols-2">
           <div className="grid content-start gap-2 bg-bg p-6">
-            <p className="t-h3 text-pink">CSS</p>
+            <p className="t-h3 text-accent">CSS</p>
             <p className="text-fg-muted">호버, 포커스, 눌림, Gloss Sweep, 밑줄, 로딩 — 상태가 단순한 마이크로 인터랙션</p>
           </div>
           <div className="grid content-start gap-2 bg-bg p-6">
-            <p className="t-h3 text-pink">Motion</p>
+            <p className="t-h3 text-accent">Motion</p>
             <p className="text-fg-muted">모달·메뉴·검색 패널 등장/퇴장, 필터 밑줄 layout 이동. GSAP는 STEP 05 스크롤 연출에서 도입</p>
           </div>
         </div>
@@ -696,7 +696,7 @@ function ResponsiveSection() {
     ['입력', '입력창 글자 16px 이상 → iOS 자동 확대 방지'],
   ]
   return (
-    <DocSection id="responsive" index="08" surface="pink" title="Responsive rules" description="화면 크기마다 레이아웃을 다시 설계한다는 원칙.">
+    <DocSection id="responsive" index="08" surface="blush" title="Responsive rules" description="화면 크기마다 레이아웃을 다시 설계한다는 원칙.">
       <ol className="grid gap-px border-2 border-line-strong bg-line-strong md:grid-cols-2">
         {rules.map(([t, d], i) => (
           <li key={t} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 bg-bg p-5">

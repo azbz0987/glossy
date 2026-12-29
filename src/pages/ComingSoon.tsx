@@ -17,14 +17,14 @@ export function ComingSoon({ page, notFound }: ComingSoonProps) {
   }, [page])
 
   return (
-    <section data-surface="dark" className="flex min-h-[88svh] items-end pb-[var(--section-y-sm)] pt-[calc(var(--header-h)+4rem)]">
+    <section data-surface="cream" className="flex min-h-[88svh] items-end pb-[var(--section-y-sm)] pt-[calc(var(--header-h)+4rem)]">
       <div className="container-gl grid gap-8">
         <p className="t-label text-fg-muted">
           {notFound ? 'Page not found' : 'In production'} · <span className="t-num">{pathname}</span>
         </p>
         <h1 className="t-display break-words text-balance">
           {page}
-          {!notFound && <span className="text-pink">.</span>}
+          {!notFound && <span className="text-accent">.</span>}
         </h1>
         <p className="t-body-lg max-w-[44ch] text-fg-muted">
           {notFound
@@ -36,13 +36,13 @@ export function ComingSoon({ page, notFound }: ComingSoonProps) {
             {slug && (
               <div className="flex gap-2">
                 <dt className="t-label text-fg-muted">slug</dt>
-                <dd className="t-num font-heading font-semibold">{slug}</dd>
+                <dd className="t-num font-heading">{slug}</dd>
               </div>
             )}
             {query.map(([key, value]) => (
               <div key={key} className="flex gap-2">
                 <dt className="t-label text-fg-muted">{key}</dt>
-                <dd className="t-num font-heading font-semibold">{value || '—'}</dd>
+                <dd className="t-num font-heading">{value || '—'}</dd>
               </div>
             ))}
           </dl>
