@@ -121,6 +121,15 @@ async function build(img) {
       .jpeg({ quality: 95 })
       .toBuffer()
   }
+  // 작은 원본: 브라우저가 늘리면 뭉개지므로 미리 고품질로 키우고 윤곽만 또렷하게 (평평한 배경은 m1: 0으로 제외)
+  if (img.enhance) {
+    const m = await sharp(original).metadata()
+    original = await sharp(original)
+      .resize(m.width * img.enhance, null, { kernel: 'lanczos3' })
+      .sharpen({ sigma: 1.5, m1: 0, m2: 2, x1: 2, y2: 9, y3: 10 })
+      .png()
+      .toBuffer()
+  }
   const meta = await sharp(original).metadata()
   const { dominant } = await sharp(original).stats()
   const placeholder = `#${[dominant.r, dominant.g, dominant.b].map((v) => v.toString(16).padStart(2, '0')).join('')}`
@@ -151,8 +160,8 @@ async function build(img) {
       const base = `${img.name}-${key}-${w}`
       const pipeline = () =>
         (area ? sharp(original).extract(area) : sharp(original)).resize(w, h, { fit: 'cover', position: (typeof img.focal === 'object' ? img.focal[key] : img.focal) ?? sharp.strategy.attention })
-      await pipeline().avif({ quality: 50, effort: 4 }).toFile(join(dir, `${base}.avif`))
-      await pipeline().webp({ quality: 72 }).toFile(join(dir, `${base}.webp`))
+      await pipeline().avif({ quality: img.quality ?? 50, effort: 4 }).toFile(join(dir, `${base}.avif`))
+      await pipeline().webp({ quality: img.quality ? img.quality + 12 : 72 }).toFile(join(dir, `${base}.webp`))
       files.push({ w, h, avif: `${PUBLIC_PREFIX}/${img.folder}/${base}.avif`, webp: `${PUBLIC_PREFIX}/${img.folder}/${base}.webp` })
     }
     variants[key] = { ratio: `${rw}/${rh}`, files }

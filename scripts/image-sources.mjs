@@ -8,7 +8,7 @@
 /** 크롭 비율 프리셋 → 출력 폭 목록 */
 export const PRESETS = {
   'hero-desktop': { ratio: [16, 9], widths: [960, 1600, 2400] },
-  'hero-panorama': { ratio: [1885, 734], widths: [1200, 1885] }, // 홈 히어로 (배경을 양옆으로 넓힌 사진)
+  'hero-panorama': { ratio: [1885, 734], widths: [1200, 1885, 2800, 3770] }, // 홈 히어로 (배경을 양옆으로 넓힌 사진)
   'hero-mobile': { ratio: [4, 5], widths: [480, 828, 1080] },
   portrait: { ratio: [4, 5], widths: [480, 800, 1200] }, // .ratio-portrait
   product: { ratio: [3, 4], widths: [400, 720, 1080] }, // .ratio-product
@@ -58,8 +58,8 @@ const P = (id, handle, name) => ({
 export const IMAGES = [
   // ───────── hero/ · Hero Campaign (페이지별 1장, 가로·세로 2종 크롭)
   // 사용자가 직접 제공한 사진: 원작자·라이선스 미확인 (원본 735×985)
-  { folder: 'hero', name: 'hero-home-clear-rose', category: 'Hero Campaign', presets: ['product'], pages: ['Home'], slot: 'Hero 캠페인 메인', alt: '크림색 배경 앞, 볼에 연한 로즈 블러셔를 하고 촉촉한 입술을 한 흑발 모델', focal: 'north', provider: '직접 제공', page: null, author: '미확인', profile: null, license: '미확인', licenseUrl: null, caution: '사용자가 직접 제공한 이미지. 공개 사용 전 출처·라이선스 확인 필요' },
-  { folder: 'hero', name: 'hero-home-clear-rose-wide', file: 'hero-home-clear-rose', extend: { sides: { left: 900, right: 250, height: 734 } }, category: 'Hero Campaign', presets: ['hero-panorama'], pages: ['Home'], slot: 'Hero 캠페인 메인 (Laptop 이상)', alt: '크림색 배경 앞, 볼에 연한 로즈 블러셔를 하고 촉촉한 입술을 한 흑발 모델', provider: '직접 제공', page: null, author: '미확인', profile: null, license: '미확인', licenseUrl: null, caution: '사용자가 직접 제공한 이미지. 공개 사용 전 출처·라이선스 확인 필요' },
+  { folder: 'hero', name: 'hero-home-clear-rose', enhance: 2, quality: 74, category: 'Hero Campaign', presets: ['product'], pages: ['Home'], slot: 'Hero 캠페인 메인', alt: '크림색 배경 앞, 볼에 연한 로즈 블러셔를 하고 촉촉한 입술을 한 흑발 모델', focal: 'north', provider: '직접 제공', page: null, author: '미확인', profile: null, license: '미확인', licenseUrl: null, caution: '사용자가 직접 제공한 이미지. 공개 사용 전 출처·라이선스 확인 필요' },
+  { folder: 'hero', name: 'hero-home-clear-rose-wide', enhance: 2, quality: 74, file: 'hero-home-clear-rose', extend: { sides: { left: 900, right: 250, height: 734 } }, category: 'Hero Campaign', presets: ['hero-panorama'], pages: ['Home'], slot: 'Hero 캠페인 메인 (Laptop 이상)', alt: '크림색 배경 앞, 볼에 연한 로즈 블러셔를 하고 촉촉한 입술을 한 흑발 모델', provider: '직접 제공', page: null, author: '미확인', profile: null, license: '미확인', licenseUrl: null, caution: '사용자가 직접 제공한 이미지. 공개 사용 전 출처·라이선스 확인 필요' },
   { folder: 'hero', name: 'hero-home-split-pink-eye', category: 'Hero Campaign', presets: ['hero-desktop', 'hero-mobile'], pages: ['Home'], slot: 'Hero 캠페인 메인', alt: '빨간 패널 뒤로 얼굴 반쪽만 드러낸, 핑크 아이 메이크업의 모델', ...U('1581173220495-fd09d8b247ff', 'H_bc6P0VjBQ', 'Apostolos Vamvouras', 'apostolosv') },
   { folder: 'hero', name: 'hero-collection-glossy-lips', category: 'Hero Campaign', presets: ['hero-desktop', 'hero-mobile'], pages: ['Collection'], slot: 'Hero 배경', alt: '윤기 나는 글로스를 바른 입술 클로즈업', ...U('1666594171486-858f82f5b191', 'LrXd_-dgwbk', 'Michał Bińkiewicz', 'binkievitz') },
   { folder: 'hero', name: 'hero-editorial-pink-glitter-face', category: 'Hero Campaign', presets: ['hero-desktop', 'hero-mobile'], pages: ['Editorial'], slot: 'Cover story 풀스크린', alt: '어두운 배경, 얼굴 전체를 핑크 페인트로 덮고 은색 목걸이를 한 모델', ...U('1792695418164-226d8f6390e1', 'rLtI9xhA4KM', 'IRIS AVI', 'irisavi') },

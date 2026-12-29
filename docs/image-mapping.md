@@ -3,7 +3,7 @@
 > 자동 생성 파일 — `node scripts/image-doc.mjs`. 원본 목록은 `scripts/image-sources.mjs`.
 > 시각 검수 페이지: `docs/image-library.html` (glossy 폴더를 루트로 정적 서버 실행 후 열기)
 
-- 총 **121장** · 출력 파일 **938개** (AVIF + WebP, 크롭·폭별)
+- 총 **121장** · 출력 파일 **942개** (AVIF + WebP, 크롭·폭별)
 - 출처: Unsplash 85장 · Pexels 34장
 - 라이선스 주의 2장 (로고 노출 또는 출처 미확인)
 
