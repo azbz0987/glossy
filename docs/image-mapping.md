@@ -3,23 +3,23 @@
 > 자동 생성 파일 — `node scripts/image-doc.mjs`. 원본 목록은 `scripts/image-sources.mjs`.
 > 시각 검수 페이지: `docs/image-library.html` (glossy 폴더를 루트로 정적 서버 실행 후 열기)
 
-- 총 **111장** · 출력 파일 **820개** (AVIF + WebP, 크롭·폭별)
-- 출처: Unsplash 84장 · Pexels 27장
+- 총 **118장** · 출력 파일 **874개** (AVIF + WebP, 크롭·폭별)
+- 출처: Unsplash 85장 · Pexels 33장
 - 라이선스 주의 0장 (실존 브랜드 로고 노출)
 
 ## 페이지별 사용 수
 
 | 페이지 | 이미지 수 |
 |---|---|
-| Home | 26 |
+| Home | 33 |
 | Collection | 57 |
 | Product Detail | 53 |
-| Editorial | 14 |
+| Editorial | 15 |
 | Editorial Detail | 13 |
 | Beauty Lab | 21 |
 | About | 6 |
 
-## Hero Campaign (5)
+## Hero Campaign (6)
 
 | 파일명 | 용도·사용 위치 | 비율(크롭) | 적용 페이지 | Alt | 출처 | 라이선스 |
 |---|---|---|---|---|---|---|
@@ -28,6 +28,7 @@
 | `hero/hero-editorial-pink-glitter-face` | Cover story 풀스크린 | hero-desktop 16/9<br>hero-mobile 4/5 | Editorial | 어두운 배경, 얼굴 전체를 핑크 페인트로 덮고 은색 목걸이를 한 모델 | [Unsplash](https://unsplash.com/photos/rLtI9xhA4KM) · IRIS AVI | ✅ Unsplash License |
 | `hero/hero-lab-violet-ring-light` | Hero 배경 | hero-desktop 16/9<br>hero-mobile 4/5 | Beauty Lab | 보라색 원형 조명 앞에 앉은 모델 | [Unsplash](https://unsplash.com/photos/RXKNSPLrYFk) · NIKITA SHIROKOV | ✅ Unsplash License |
 | `hero/hero-about-pink-eye-mesh` | Hero · Campaign 풀블리드 | hero-desktop 16/9<br>hero-mobile 4/5 | About | 회색 메시 천으로 얼굴 아래를 가린 채 핑크 아이 메이크업을 드러낸 모델 | [Unsplash](https://unsplash.com/photos/QkFz4YmMpT0) · Yash mevawala | ✅ Unsplash License |
+| `hero/hero-home-glossy-glow` | 기사 커버 | square 1/1 | Home | 젖은 듯 빛나는 핑크 아이섀도와 코랄 블러셔, 글로시한 입술을 한 모델의 얼굴 클로즈업 | [Pexels](https://www.pexels.com/photo/4691454/) · Amir SeilSepour | ✅ Pexels License |
 
 ## Brand Visual (3)
 
@@ -86,7 +87,7 @@
 | `products/product-nail-black-duo` | NAIL 제품 메인 | product 3/4 | Collection, Product Detail | 흰 큐브 위 브러시가 열린 검은 매니큐어 병 | [Pexels](https://www.pexels.com/photo/15850945/) · Iryna Velychko | ✅ Pexels License |
 | `products/product-glass-neon-grid` | 패키지 디테일 · Lab 결과 배경 | product 3/4<br>wide 16/9 | Product Detail, Beauty Lab | 네온 격자 앞의 투명 유리 오브제 | [Unsplash](https://unsplash.com/photos/aMmQ0H6d08I) · Logan Voss | ✅ Unsplash License |
 
-## Makeup Editorial (13)
+## Makeup Editorial (16)
 
 | 파일명 | 용도·사용 위치 | 비율(크롭) | 적용 페이지 | Alt | 출처 | 라이선스 |
 |---|---|---|---|---|---|---|
@@ -103,8 +104,11 @@
 | `editorial/editorial-blue-orange-eye` | Next story 풀폭 푸터 | portrait 4/5 | Editorial Detail | 검은 배경, 파랑·주황 컬러 아이 메이크업과 검은 터틀넥 | [Unsplash](https://unsplash.com/photos/Xbq3WU0vwHE) · Good Faces | ✅ Unsplash License |
 | `editorial/editorial-silver-jewel-eye` | 본문 · Chrome Eye 룩 | portrait 4/5<br>square 1/1 | Editorial Detail, Beauty Lab | 눈가에 은색 페인트와 주얼을 얹은 모델 | [Unsplash](https://unsplash.com/photos/kW2TCB6pkxY) · Shane Devlin | ✅ Unsplash License |
 | `editorial/editorial-color-wash-eye` | 본문 image 블록 | portrait 4/5 | Editorial Detail | 핑크·블루 컬러 아이 메이크업에 핑크 립, 푸른 빛이 번진 얼굴 클로즈업 | [Unsplash](https://unsplash.com/photos/kwoAigKnlfo) · Chalo Garcia | ✅ Unsplash License |
+| `editorial/editorial-hot-pink-wing-macro` | 커버 스토리 | landscape 3/2<br>portrait 4/5 | Home, Editorial | 눈꼬리를 날렵하게 뺀 핫핑크 섀도와 핑크 립 클로즈업 | [Pexels](https://www.pexels.com/photo/27521010/) · Shahin Mren | ✅ Pexels License |
+| `editorial/editorial-orange-lip-tint` | 트렌드 | tall 2/3 | Home | 오렌지 립 틴트를 바르는 입술 옆모습 | [Pexels](https://www.pexels.com/photo/32272839/) · Evilin silva | ✅ Pexels License |
+| `editorial/editorial-red-gloss-apply` | 트렌드 | tall 2/3 | Home | 오렌지 배경 앞, 입술에 레드 글로스를 바르는 클로즈업 | [Pexels](https://www.pexels.com/photo/33469398/) · Twinkles_Photos | ✅ Pexels License |
 
-## Model Portrait (6)
+## Model Portrait (8)
 
 | 파일명 | 용도·사용 위치 | 비율(크롭) | 적용 페이지 | Alt | 출처 | 라이선스 |
 |---|---|---|---|---|---|---|
@@ -114,8 +118,10 @@
 | `models/model-green-glitter-lips` | Heat Flush 룩 | tall 2/3 | Beauty Lab | 입술에 초록 글리터를 얹은 모델 | [Unsplash](https://unsplash.com/photos/VjLGLijAGGE) · Niaz Ahmed | ✅ Unsplash License |
 | `models/model-blue-body-paint` | Chrome Eye 룩 | tall 2/3 | Beauty Lab | 짙은 파란 글리터 메이크업과 반짝이는 눈가 | [Unsplash](https://unsplash.com/photos/D7wZ5sUJrDI) · IRIS AVI | ✅ Unsplash License |
 | `models/model-yellow-knit` | Clean Wet 룩 | tall 2/3 | Beauty Lab | 노란 니트를 입고 흰 아이라이너를 그린 모델 | [Unsplash](https://unsplash.com/photos/9RFGGbPp7pk) · marcus pobee | ✅ Unsplash License |
+| `models/model-orange-sunlight` | Brand intro 메인 | tall 2/3<br>portrait 4/5 | Home | 오렌지 배경 앞, 볼에 동그란 햇빛이 비치는 핑크 셔츠 차림의 모델 | [Pexels](https://www.pexels.com/photo/8206820/) · Antoni Shkraba | ✅ Pexels License |
+| `models/model-hot-pink-wing` | Brand intro 서브 | tall 2/3 | Home | 핫핑크 윙 아이라인과 핑크 립을 한 단발머리 모델 | [Pexels](https://www.pexels.com/photo/27521014/) · Shahin Mren | ✅ Pexels License |
 
-## Beauty Texture (14)
+## Beauty Texture (15)
 
 | 파일명 | 용도·사용 위치 | 비율(크롭) | 적용 페이지 | Alt | 출처 | 라이선스 |
 |---|---|---|---|---|---|---|
@@ -133,6 +139,7 @@
 | `textures/texture-silver-glitter` | Shimmer 피니시 매크로 | square 1/1 | Beauty Lab | 미세한 은색 입자가 반짝이는 글리터 표면 | [Unsplash](https://unsplash.com/photos/_EzTds6Fo44) · Pierre Bamin | ✅ Unsplash License |
 | `textures/texture-pink-iridescent-glitter` | Glitter 피니시 매크로 | square 1/1 | Beauty Lab | 핑크·보라 빛이 번지는 홀로그램 글리터 보케 | [Unsplash](https://unsplash.com/photos/dhYpO4DVEcc) · Nechama Lock | ✅ Unsplash License |
 | `textures/texture-gold-glitter` | Metallic 피니시 매크로 | square 1/1 | Beauty Lab | 촘촘하게 반짝이는 골드 글리터 | [Unsplash](https://unsplash.com/photos/aFDFo1scc-s) · Diseñador 2026 | ✅ Unsplash License |
+| `textures/texture-pink-red-discs` | 제품 호버 | square 1/1 | Home | 빛이 비치는 핑크·레드 투명 디스크 여러 장 | [Unsplash](https://unsplash.com/photos/h97UEoe3kqc) · Willy the Wizard | ✅ Unsplash License |
 
 ## Abstract Background (10)
 

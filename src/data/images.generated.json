@@ -6224,5 +6224,402 @@
       "license": "Unsplash License",
       "licenseUrl": "https://unsplash.com/license"
     }
+  },
+  "model-orange-sunlight": {
+    "name": "model-orange-sunlight",
+    "folder": "models",
+    "category": "Model Portrait",
+    "pages": [
+      "Home"
+    ],
+    "slot": "Brand intro 메인",
+    "alt": "오렌지 배경 앞, 볼에 동그란 햇빛이 비치는 핑크 셔츠 차림의 모델",
+    "decorative": false,
+    "caution": null,
+    "placeholder": "#281808",
+    "original": {
+      "width": 2560,
+      "height": 3840
+    },
+    "variants": {
+      "tall": {
+        "ratio": "2/3",
+        "files": [
+          {
+            "w": 480,
+            "h": 720,
+            "avif": "/assets/images/models/model-orange-sunlight-tall-480.avif",
+            "webp": "/assets/images/models/model-orange-sunlight-tall-480.webp"
+          },
+          {
+            "w": 800,
+            "h": 1200,
+            "avif": "/assets/images/models/model-orange-sunlight-tall-800.avif",
+            "webp": "/assets/images/models/model-orange-sunlight-tall-800.webp"
+          },
+          {
+            "w": 1200,
+            "h": 1800,
+            "avif": "/assets/images/models/model-orange-sunlight-tall-1200.avif",
+            "webp": "/assets/images/models/model-orange-sunlight-tall-1200.webp"
+          }
+        ]
+      },
+      "portrait": {
+        "ratio": "4/5",
+        "files": [
+          {
+            "w": 480,
+            "h": 600,
+            "avif": "/assets/images/models/model-orange-sunlight-portrait-480.avif",
+            "webp": "/assets/images/models/model-orange-sunlight-portrait-480.webp"
+          },
+          {
+            "w": 800,
+            "h": 1000,
+            "avif": "/assets/images/models/model-orange-sunlight-portrait-800.avif",
+            "webp": "/assets/images/models/model-orange-sunlight-portrait-800.webp"
+          },
+          {
+            "w": 1200,
+            "h": 1500,
+            "avif": "/assets/images/models/model-orange-sunlight-portrait-1200.avif",
+            "webp": "/assets/images/models/model-orange-sunlight-portrait-1200.webp"
+          }
+        ]
+      }
+    },
+    "source": {
+      "provider": "Pexels",
+      "page": "https://www.pexels.com/photo/8206820/",
+      "author": "Antoni Shkraba",
+      "profile": "https://www.pexels.com/@shkrabaanthony",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  "model-hot-pink-wing": {
+    "name": "model-hot-pink-wing",
+    "folder": "models",
+    "category": "Model Portrait",
+    "pages": [
+      "Home"
+    ],
+    "slot": "Brand intro 서브",
+    "alt": "핫핑크 윙 아이라인과 핑크 립을 한 단발머리 모델",
+    "decorative": false,
+    "caution": null,
+    "placeholder": "#080808",
+    "original": {
+      "width": 2560,
+      "height": 3837
+    },
+    "variants": {
+      "tall": {
+        "ratio": "2/3",
+        "files": [
+          {
+            "w": 480,
+            "h": 720,
+            "avif": "/assets/images/models/model-hot-pink-wing-tall-480.avif",
+            "webp": "/assets/images/models/model-hot-pink-wing-tall-480.webp"
+          },
+          {
+            "w": 800,
+            "h": 1200,
+            "avif": "/assets/images/models/model-hot-pink-wing-tall-800.avif",
+            "webp": "/assets/images/models/model-hot-pink-wing-tall-800.webp"
+          },
+          {
+            "w": 1200,
+            "h": 1800,
+            "avif": "/assets/images/models/model-hot-pink-wing-tall-1200.avif",
+            "webp": "/assets/images/models/model-hot-pink-wing-tall-1200.webp"
+          }
+        ]
+      }
+    },
+    "source": {
+      "provider": "Pexels",
+      "page": "https://www.pexels.com/photo/27521014/",
+      "author": "Shahin Mren",
+      "profile": "https://www.pexels.com/@shahin-mren-92379627",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  "editorial-hot-pink-wing-macro": {
+    "name": "editorial-hot-pink-wing-macro",
+    "folder": "editorial",
+    "category": "Makeup Editorial",
+    "pages": [
+      "Home",
+      "Editorial"
+    ],
+    "slot": "커버 스토리",
+    "alt": "눈꼬리를 날렵하게 뺀 핫핑크 섀도와 핑크 립 클로즈업",
+    "decorative": false,
+    "caution": null,
+    "placeholder": "#d89878",
+    "original": {
+      "width": 2560,
+      "height": 3837
+    },
+    "variants": {
+      "landscape": {
+        "ratio": "3/2",
+        "files": [
+          {
+            "w": 640,
+            "h": 427,
+            "avif": "/assets/images/editorial/editorial-hot-pink-wing-macro-landscape-640.avif",
+            "webp": "/assets/images/editorial/editorial-hot-pink-wing-macro-landscape-640.webp"
+          },
+          {
+            "w": 1200,
+            "h": 800,
+            "avif": "/assets/images/editorial/editorial-hot-pink-wing-macro-landscape-1200.avif",
+            "webp": "/assets/images/editorial/editorial-hot-pink-wing-macro-landscape-1200.webp"
+          },
+          {
+            "w": 1800,
+            "h": 1200,
+            "avif": "/assets/images/editorial/editorial-hot-pink-wing-macro-landscape-1800.avif",
+            "webp": "/assets/images/editorial/editorial-hot-pink-wing-macro-landscape-1800.webp"
+          }
+        ]
+      },
+      "portrait": {
+        "ratio": "4/5",
+        "files": [
+          {
+            "w": 480,
+            "h": 600,
+            "avif": "/assets/images/editorial/editorial-hot-pink-wing-macro-portrait-480.avif",
+            "webp": "/assets/images/editorial/editorial-hot-pink-wing-macro-portrait-480.webp"
+          },
+          {
+            "w": 800,
+            "h": 1000,
+            "avif": "/assets/images/editorial/editorial-hot-pink-wing-macro-portrait-800.avif",
+            "webp": "/assets/images/editorial/editorial-hot-pink-wing-macro-portrait-800.webp"
+          },
+          {
+            "w": 1200,
+            "h": 1500,
+            "avif": "/assets/images/editorial/editorial-hot-pink-wing-macro-portrait-1200.avif",
+            "webp": "/assets/images/editorial/editorial-hot-pink-wing-macro-portrait-1200.webp"
+          }
+        ]
+      }
+    },
+    "source": {
+      "provider": "Pexels",
+      "page": "https://www.pexels.com/photo/27521010/",
+      "author": "Shahin Mren",
+      "profile": "https://www.pexels.com/@shahin-mren-92379627",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  "editorial-orange-lip-tint": {
+    "name": "editorial-orange-lip-tint",
+    "folder": "editorial",
+    "category": "Makeup Editorial",
+    "pages": [
+      "Home"
+    ],
+    "slot": "트렌드",
+    "alt": "오렌지 립 틴트를 바르는 입술 옆모습",
+    "decorative": false,
+    "caution": null,
+    "placeholder": "#e8d8b8",
+    "original": {
+      "width": 2560,
+      "height": 4561
+    },
+    "variants": {
+      "tall": {
+        "ratio": "2/3",
+        "files": [
+          {
+            "w": 480,
+            "h": 720,
+            "avif": "/assets/images/editorial/editorial-orange-lip-tint-tall-480.avif",
+            "webp": "/assets/images/editorial/editorial-orange-lip-tint-tall-480.webp"
+          },
+          {
+            "w": 800,
+            "h": 1200,
+            "avif": "/assets/images/editorial/editorial-orange-lip-tint-tall-800.avif",
+            "webp": "/assets/images/editorial/editorial-orange-lip-tint-tall-800.webp"
+          },
+          {
+            "w": 1200,
+            "h": 1800,
+            "avif": "/assets/images/editorial/editorial-orange-lip-tint-tall-1200.avif",
+            "webp": "/assets/images/editorial/editorial-orange-lip-tint-tall-1200.webp"
+          }
+        ]
+      }
+    },
+    "source": {
+      "provider": "Pexels",
+      "page": "https://www.pexels.com/photo/32272839/",
+      "author": "Evilin silva",
+      "profile": "https://www.pexels.com/@evilin-silva-2101620640",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  "editorial-red-gloss-apply": {
+    "name": "editorial-red-gloss-apply",
+    "folder": "editorial",
+    "category": "Makeup Editorial",
+    "pages": [
+      "Home"
+    ],
+    "slot": "트렌드",
+    "alt": "오렌지 배경 앞, 입술에 레드 글로스를 바르는 클로즈업",
+    "decorative": false,
+    "caution": null,
+    "placeholder": "#e88868",
+    "original": {
+      "width": 2424,
+      "height": 3650
+    },
+    "variants": {
+      "tall": {
+        "ratio": "2/3",
+        "files": [
+          {
+            "w": 480,
+            "h": 720,
+            "avif": "/assets/images/editorial/editorial-red-gloss-apply-tall-480.avif",
+            "webp": "/assets/images/editorial/editorial-red-gloss-apply-tall-480.webp"
+          },
+          {
+            "w": 800,
+            "h": 1200,
+            "avif": "/assets/images/editorial/editorial-red-gloss-apply-tall-800.avif",
+            "webp": "/assets/images/editorial/editorial-red-gloss-apply-tall-800.webp"
+          },
+          {
+            "w": 1200,
+            "h": 1800,
+            "avif": "/assets/images/editorial/editorial-red-gloss-apply-tall-1200.avif",
+            "webp": "/assets/images/editorial/editorial-red-gloss-apply-tall-1200.webp"
+          }
+        ]
+      }
+    },
+    "source": {
+      "provider": "Pexels",
+      "page": "https://www.pexels.com/photo/33469398/",
+      "author": "Twinkles_Photos",
+      "profile": "https://www.pexels.com/@twinkles_photos-414046518",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  "hero-home-glossy-glow": {
+    "name": "hero-home-glossy-glow",
+    "folder": "hero",
+    "category": "Hero Campaign",
+    "pages": [
+      "Home"
+    ],
+    "slot": "기사 커버",
+    "alt": "젖은 듯 빛나는 핑크 아이섀도와 코랄 블러셔, 글로시한 입술을 한 모델의 얼굴 클로즈업",
+    "decorative": false,
+    "caution": null,
+    "placeholder": "#080808",
+    "original": {
+      "width": 3840,
+      "height": 4800
+    },
+    "variants": {
+      "square": {
+        "ratio": "1/1",
+        "files": [
+          {
+            "w": 400,
+            "h": 400,
+            "avif": "/assets/images/hero/hero-home-glossy-glow-square-400.avif",
+            "webp": "/assets/images/hero/hero-home-glossy-glow-square-400.webp"
+          },
+          {
+            "w": 800,
+            "h": 800,
+            "avif": "/assets/images/hero/hero-home-glossy-glow-square-800.avif",
+            "webp": "/assets/images/hero/hero-home-glossy-glow-square-800.webp"
+          },
+          {
+            "w": 1200,
+            "h": 1200,
+            "avif": "/assets/images/hero/hero-home-glossy-glow-square-1200.avif",
+            "webp": "/assets/images/hero/hero-home-glossy-glow-square-1200.webp"
+          }
+        ]
+      }
+    },
+    "source": {
+      "provider": "Pexels",
+      "page": "https://www.pexels.com/photo/4691454/",
+      "author": "Amir SeilSepour",
+      "profile": "https://www.pexels.com/@amiresel",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  "texture-pink-red-discs": {
+    "name": "texture-pink-red-discs",
+    "folder": "textures",
+    "category": "Beauty Texture",
+    "pages": [
+      "Home"
+    ],
+    "slot": "제품 호버",
+    "alt": "빛이 비치는 핑크·레드 투명 디스크 여러 장",
+    "decorative": false,
+    "caution": null,
+    "placeholder": "#f8f8f8",
+    "original": {
+      "width": 2160,
+      "height": 2700
+    },
+    "variants": {
+      "square": {
+        "ratio": "1/1",
+        "files": [
+          {
+            "w": 400,
+            "h": 400,
+            "avif": "/assets/images/textures/texture-pink-red-discs-square-400.avif",
+            "webp": "/assets/images/textures/texture-pink-red-discs-square-400.webp"
+          },
+          {
+            "w": 800,
+            "h": 800,
+            "avif": "/assets/images/textures/texture-pink-red-discs-square-800.avif",
+            "webp": "/assets/images/textures/texture-pink-red-discs-square-800.webp"
+          },
+          {
+            "w": 1200,
+            "h": 1200,
+            "avif": "/assets/images/textures/texture-pink-red-discs-square-1200.avif",
+            "webp": "/assets/images/textures/texture-pink-red-discs-square-1200.webp"
+          }
+        ]
+      }
+    },
+    "source": {
+      "provider": "Unsplash",
+      "page": "https://unsplash.com/photos/h97UEoe3kqc",
+      "author": "Willy the Wizard",
+      "profile": "https://unsplash.com/@willythewizard",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
   }
 }

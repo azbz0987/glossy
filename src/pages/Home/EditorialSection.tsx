@@ -3,6 +3,7 @@ import { COVER_STORY, LATEST_ARTICLES, TRENDS } from '@/data/home'
 import { cn } from '@/lib/cn'
 import { Button } from '@/components/ui/Button'
 import { ParallaxImage } from '@/components/ui/ParallaxImage'
+import { GlossHeart } from '@/components/ui/GlossHeart'
 import { RevealLines } from '@/components/ui/RevealLines'
 import { EditorialCard } from '@/components/cards/EditorialCard'
 
@@ -33,9 +34,14 @@ export function EditorialSection() {
           </div>
         </div>
 
-        <h3 data-reveal="lines" className="t-h2 mt-[var(--section-y-sm)]">
-          <RevealLines lines={['Trends to wear loud']} />
-        </h3>
+        <div className="mt-[var(--section-y-sm)] flex items-center gap-3 md:gap-5">
+          <h3 data-reveal="lines" className="t-h2">
+            <RevealLines lines={['Trends to wear loud']} />
+          </h3>
+          <div data-reveal="fade">
+            <GlossHeart tone="pink" className="size-12 rotate-12 md:size-20" />
+          </div>
+        </div>
         <ul className="mt-8 grid gap-x-[var(--grid-gap)] gap-y-10 md:grid-cols-[5fr_3fr_4fr] md:items-start">
           {TRENDS.map((trend, i) => (
             <li

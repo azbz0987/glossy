@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import type { ProductDetail } from '@/types/content'
 import { COLLECTIONS, FEATURED_PRODUCTS } from '@/data/home'
 import { Button } from '@/components/ui/Button'
+import { GlossHeart } from '@/components/ui/GlossHeart'
 import { RevealLines } from '@/components/ui/RevealLines'
 import { ProductCard } from '@/components/cards/ProductCard'
 import { ProductModal } from '@/components/overlays/ProductModal'
@@ -15,12 +16,12 @@ export function FeaturedCollectionSection() {
   const [product, setProduct] = useState<ProductDetail | null>(null)
 
   return (
-    <section data-surface="soft" aria-labelledby="featured-title" className="section">
+    <section data-surface="light" aria-labelledby="featured-title" className="section">
       <div className="container-gl grid-12 gap-y-12">
         <div className="grid content-start gap-12 lg:col-span-7! lg:gap-20">
           <div className="grid gap-8 lg:pr-[14%]">
             <h2 id="featured-title" data-reveal="lines" className="t-h1">
-              <RevealLines lines={['Featured', 'collection']} />
+              <RevealLines lines={['Featured', 'collection']} lineClassName={[undefined, 'text-accent']} />
             </h2>
             <p data-reveal="fade" className="t-body-lg max-w-[36ch]">
               색 하나에서 시작한 네 개의 컬렉션. 질감과 온도, 소리까지 다르게 만들었습니다.
@@ -32,7 +33,7 @@ export function FeaturedCollectionSection() {
                     to={`/collection?collection=${c.id}`}
                     className="group flex min-h-14 items-center gap-4 border-b border-line py-3 transition-[background-color,padding] duration-300 ease-out hover:bg-hover-surface hover:px-3"
                   >
-                    <span aria-hidden="true" className="size-4 shrink-0 rounded-full" style={{ background: c.color }} />
+                    <GlossHeart tone={c.heart} className="size-8 transition-[rotate,scale] duration-300 ease-out group-hover:-rotate-12 group-hover:scale-110" />
                     <span className="t-h4">{c.name}</span>
                     <span className="t-caption ml-auto hidden text-right md:block">{c.note}</span>
                     <ArrowUpRight

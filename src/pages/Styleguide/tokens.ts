@@ -21,7 +21,7 @@ export const SEMANTIC = [
   { group: 'Border', token: '--border', tw: 'border-line', value: '#D9D9DF', use: '구분선, 기본 테두리' },
   { group: 'Border strong', token: '--border-strong', tw: 'border-line-strong', value: '#111111', use: '강조 테두리, 포커스 입력' },
   { group: 'Hover', token: '--hover', tw: 'bg-hover', value: '#FF5B35', use: '버튼·인터랙티브 호버' },
-  { group: 'Hover surface', token: '--hover-surface', tw: 'bg-hover-surface', value: '#FFD6E7', use: '리스트·아이콘 버튼 호버 면' },
+  { group: 'Hover surface', token: '--hover-surface', tw: 'bg-hover-surface', value: '#F2F2F2', use: '리스트·아이콘 버튼 호버 면' },
   { group: 'Active', token: '--active', tw: 'bg-active', value: '#F04A24', use: '눌림 상태' },
   { group: 'Disabled', token: '--disabled / --disabled-fg', tw: 'bg-disabled', value: '#E4E4E8 / #9C9CA6', use: '비활성 요소' },
   { group: 'Success', token: '--success / --success-soft', tw: 'text-success', value: '#007A4D / #DFF5EA', use: '완료, 복사됨 (5.3:1)' },

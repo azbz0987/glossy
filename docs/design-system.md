@@ -63,7 +63,7 @@ src/
 | Border | `--border` | `border-line` | #D9D9DF |
 | Border strong | `--border-strong` | `border-line-strong` | #111111 |
 | Hover | `--hover` | `bg-hover` | #FF5B35 |
-| Hover surface | `--hover-surface` | `bg-hover-surface` | #FFD6E7 |
+| Hover surface | `--hover-surface` | `bg-hover-surface` | #F2F2F2 |
 | Active | `--active` | `bg-active` | #F04A24 |
 | Disabled | `--disabled` / `--disabled-fg` | `bg-disabled` | #E4E4E8 / #9C9CA6 |
 | Success | `--success` / `--success-soft` | `text-success` | #007A4D / #DFF5EA |
@@ -205,3 +205,10 @@ Tailwind 기본 `sm`, `2xl`은 비활성화.
 - 대형 타이틀: `RevealLines` + 조상에 `data-reveal="lines"`
 - 마스크 + 패럴랙스 이미지: `ParallaxImage` (비율은 className)
 - '동작 줄이기' 설정에서는 GSAP 모션을 만들지 않고 콘텐츠를 바로 표시
+
+## 광택 하트 아이콘
+
+`GlossHeart` · `public/assets/icons/heart-{chrome,coral,silver,pink}.webp` (224px, 화면에서는 112px 이하로 사용)
+
+- 사용처: 홈 컬렉션 목록 4개, 트렌드 제목 옆 1개. 포인트용이라 한 화면에 여러 곳 쓰지 않음
+- 출처: 직접 제공, 원작자·라이선스 미확인. 테두리 자국을 다듬고 코랄·핑크는 색을 살짝 보정함

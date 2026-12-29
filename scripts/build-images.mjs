@@ -22,21 +22,74 @@ const only = args.find((a) => a.startsWith('--only='))?.slice(7).split(',')
 const exists = (p) => access(p).then(() => true, () => false)
 
 function downloadUrl(img) {
-  if (img.provider === 'Unsplash') return `${img.src}?w=2560&fit=max&q=90&fm=jpg`
-  return `${img.src}?auto=compress&cs=tinysrgb&w=2560`
+  if (img.provider === 'Unsplash') return `${img.src}?w=${img.width ?? 2560}&fit=max&q=90&fm=jpg`
+  return `${img.src}?auto=compress&cs=tinysrgb&w=${img.width ?? 2560}`
 }
 
 async function fetchOriginal(img) {
   const file = join(CACHE, `${img.name}.jpg`)
-  if (!force && (await exists(file))) return file
+  if ((!force || !img.src) && (await exists(file))) return file
+  if (!img.src) throw new Error(`${img.name}: 직접 제공한 원본이 .image-cache에 없음`)
   const res = await fetch(downloadUrl(img))
   if (!res.ok) throw new Error(`${img.name}: HTTP ${res.status} ${downloadUrl(img)}`)
   await writeFile(file, Buffer.from(await res.arrayBuffer()))
   return file
 }
 
+/** 위쪽 배경을 부드럽게 이어 붙임: 첫 줄에서 머리카락처럼 어두운 부분은 양옆 배경색으로 메우고 가로로 흐리게 */
+async function extendTopSmooth(input, ratio) {
+  const { data, info } = await sharp(input).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+  const { width: W, height: H } = info
+  const luma = (x) => 0.3 * data[x * 3] + 0.59 * data[x * 3 + 1] + 0.11 * data[x * 3 + 2]
+  const dark = Array.from({ length: W }, (_, x) => luma(x) < 105)
+  const PAD = 45
+  const bad = dark.map((_, x) => dark.slice(Math.max(0, x - PAD), x + PAD + 1).some(Boolean))
+  const row = Array.from({ length: W }, (_, x) => [0, 1, 2].map((c) => data[x * 3 + c]))
+  for (let x = 0; x < W; x++) {
+    if (!bad[x]) continue
+    let end = x
+    while (end < W && bad[end]) end++
+    const a = row[x - 1] ?? row[end]
+    const b = row[end] ?? a
+    for (let i = x; i < end; i++) row[i] = a.map((v, c) => v + ((b[c] - v) * (i - x + 1)) / (end - x + 1))
+    x = end
+  }
+  const R = 24
+  const smooth = row.map((_, x) => {
+    const part = row.slice(Math.max(0, x - R), x + R + 1)
+    return [0, 1, 2].map((c) => part.reduce((n, p) => n + p[c], 0) / part.length)
+  })
+  const T = Math.round(ratio * H)
+  const strip = Buffer.alloc(W * T * 3)
+  for (let y = 0; y < T; y++) for (let x = 0; x < W; x++) for (let c = 0; c < 3; c++) strip[(y * W + x) * 3 + c] = Math.round(smooth[x][c])
+  return sharp(Buffer.concat([strip, data]), { raw: { width: W, height: H + T, channels: 3 } }).jpeg({ quality: 97 }).toBuffer()
+}
+
 async function build(img) {
-  const original = await fetchOriginal(img)
+  const file = await fetchOriginal(img)
+  // 좌우 반전·색조 보정이 있으면 먼저 적용한 이미지를 원본으로 사용
+  let original = file
+  if (img.flip || img.hue || img.saturate) {
+    let edit = sharp(file)
+    if (img.flip) edit = edit.flop()
+    if (img.hue || img.saturate) edit = edit.modulate({ hue: img.hue ?? 0, saturation: img.saturate ?? 1 })
+    original = await edit.jpeg({ quality: 95 }).toBuffer()
+  }
+  if (img.extend?.smoothTop) original = await extendTopSmooth(original, img.extend.smoothTop)
+  else if (img.extend) {
+    const m = await sharp(original).metadata()
+    const topped = await sharp(original)
+      .extend({ top: Math.round((img.extend.top ?? 0) * m.height), extendWith: 'copy' })
+      .toBuffer()
+    original = await sharp(topped)
+      .extend({
+        left: Math.round((img.extend.left ?? 0) * m.width),
+        bottom: Math.round((img.extend.bottom ?? 0) * m.height),
+        extendWith: 'mirror',
+      })
+      .jpeg({ quality: 95 })
+      .toBuffer()
+  }
   const meta = await sharp(original).metadata()
   const { dominant } = await sharp(original).stats()
   const placeholder = `#${[dominant.r, dominant.g, dominant.b].map((v) => v.toString(16).padStart(2, '0')).join('')}`
@@ -47,8 +100,17 @@ async function build(img) {
   for (const key of img.presets) {
     const { ratio, widths } = PRESETS[key]
     const [rw, rh] = ratio
-    // 원본에서 해당 비율로 잘라낼 수 있는 최대 폭 (업스케일 금지)
-    const maxW = Math.floor(Math.min(meta.width, (meta.height * rw) / rh))
+    // 구도를 직접 지정한 프리셋은 그 영역만 사용 (원본 대비 비율)
+    const c = img.crop?.[key]
+    const area = c && {
+      left: Math.round(c.x * meta.width),
+      top: Math.round(c.y * meta.height),
+      width: Math.round(c.w * meta.width),
+      height: Math.round((c.w * meta.width * rh) / rw),
+    }
+    const src = area ?? meta
+    // 해당 비율로 잘라낼 수 있는 최대 폭 (업스케일 금지)
+    const maxW = Math.floor(Math.min(src.width, (src.height * rw) / rh))
     const usable = widths.filter((w) => w <= maxW)
     if (usable.length === 0 || usable.at(-1) < widths.at(-1)) usable.push(Math.min(maxW, widths.at(-1)))
     const list = [...new Set(usable)].sort((a, b) => a - b)
@@ -57,7 +119,7 @@ async function build(img) {
       const h = Math.round((w * rh) / rw)
       const base = `${img.name}-${key}-${w}`
       const pipeline = () =>
-        sharp(original).resize(w, h, { fit: 'cover', position: (typeof img.focal === 'object' ? img.focal[key] : img.focal) ?? sharp.strategy.attention })
+        (area ? sharp(original).extract(area) : sharp(original)).resize(w, h, { fit: 'cover', position: (typeof img.focal === 'object' ? img.focal[key] : img.focal) ?? sharp.strategy.attention })
       await pipeline().avif({ quality: 50, effort: 4 }).toFile(join(dir, `${base}.avif`))
       await pipeline().webp({ quality: 72 }).toFile(join(dir, `${base}.webp`))
       files.push({ w, h, avif: `${PUBLIC_PREFIX}/${img.folder}/${base}.avif`, webp: `${PUBLIC_PREFIX}/${img.folder}/${base}.webp` })

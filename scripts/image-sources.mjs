@@ -182,4 +182,13 @@ export const IMAGES = [
   { folder: 'collections', name: 'category-eye', category: 'Category Thumbnail', presets: ['thumb'], pages: ['Collection', 'Home'], slot: 'EYE 카테고리 버튼', alt: '파랑·초록·보라 원형 아이섀도 팔레트', ...U('1580561650691-6562b4787600', 'lc6HTOXCnIg', 'Alexander Grey', 'sharonmccutcheon') },
   { folder: 'collections', name: 'category-face', category: 'Category Thumbnail', presets: ['thumb'], pages: ['Collection', 'Home'], slot: 'FACE 카테고리 버튼', alt: '흰 바탕 위 로즈 블러셔 팬들', ...U('1626448636205-730cb7b39432', 'od6LOy1ZyI4', 'melanfolia', 'melanfolia') },
   { folder: 'collections', name: 'category-nail', category: 'Category Thumbnail', presets: ['thumb'], pages: ['Collection', 'Home'], slot: 'NAIL 카테고리 버튼', alt: '여러 색의 매니큐어 병', ...U('1667242197482-ffe672de74da', 'jzC0pvbXdN8', 'Maria Lupan', 'luandmario') },
+
+  // ---------- 홈: 핫핑크·오렌지 톤 ----------
+  { folder: 'models', name: 'model-orange-sunlight', category: 'Model Portrait', presets: ['tall','portrait'], pages: ['Home'], slot: 'Brand intro 메인', alt: '오렌지 배경 앞, 볼에 동그란 햇빛이 비치는 핑크 셔츠 차림의 모델', ...P(8206820, 'shkrabaanthony', 'Antoni Shkraba') },
+  { folder: 'models', name: 'model-hot-pink-wing', category: 'Model Portrait', presets: ['tall'], pages: ['Home'], slot: 'Brand intro 서브', alt: '핫핑크 윙 아이라인과 핑크 립을 한 단발머리 모델', ...P(27521014, 'shahin-mren-92379627', 'Shahin Mren') },
+  { folder: 'editorial', name: 'editorial-hot-pink-wing-macro', category: 'Makeup Editorial', presets: ['landscape','portrait'], pages: ['Home','Editorial'], slot: '커버 스토리', alt: '눈꼬리를 날렵하게 뺀 핫핑크 섀도와 핑크 립 클로즈업', flip: true, crop: { landscape: { x: 0, y: 0.03, w: 1 } }, ...P(27521010, 'shahin-mren-92379627', 'Shahin Mren') },
+  { folder: 'editorial', name: 'editorial-orange-lip-tint', category: 'Makeup Editorial', presets: ['tall'], pages: ['Home'], slot: '트렌드', alt: '오렌지 립 틴트를 바르는 입술 옆모습', focal: 'north', saturate: 1.15, ...P(32272839, 'evilin-silva-2101620640', 'Evilin silva') },
+  { folder: 'editorial', name: 'editorial-red-gloss-apply', category: 'Makeup Editorial', presets: ['tall'], pages: ['Home'], slot: '트렌드', alt: '오렌지 배경 앞, 입술에 레드 글로스를 바르는 클로즈업', ...P(33469398, 'twinkles_photos-414046518', 'Twinkles_Photos') },
+  { folder: 'hero', name: 'hero-home-glossy-glow', category: 'Hero Campaign', presets: ['square'], pages: ['Home'], slot: '기사 커버', alt: '젖은 듯 빛나는 핑크 아이섀도와 코랄 블러셔, 글로시한 입술을 한 모델의 얼굴 클로즈업', width: 3840, focal: 'north', ...P(4691454, 'amiresel', 'Amir SeilSepour') },
+  { folder: 'textures', name: 'texture-pink-red-discs', category: 'Beauty Texture', presets: ['square'], pages: ['Home'], slot: '제품 호버', alt: '빛이 비치는 핑크·레드 투명 디스크 여러 장', ...U('1791442106152-50634d8ac160', 'h97UEoe3kqc', 'Willy the Wizard', 'willythewizard') },
 ]

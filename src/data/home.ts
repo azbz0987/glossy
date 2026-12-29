@@ -1,13 +1,14 @@
 import type { ArticleSummary, Finish, ImageAsset, ProductDetail } from '@/types/content'
+import type { HeartTone } from '@/components/ui/GlossHeart'
 import { getImage } from '@/lib/images'
 
-export type Collection = { id: string; name: string; color: string; note: string }
+export type Collection = { id: string; name: string; heart: HeartTone; note: string }
 
 export const COLLECTIONS: Collection[] = [
-  { id: 'chrome-lacquer', name: 'Chrome Lacquer', color: '#7A0F3F', note: '유리처럼 반사되는 립과 네일' },
-  { id: 'heat-wave', name: 'Heat Wave', color: '#FF5B35', note: '달아오른 볼, 번지는 코럴' },
-  { id: 'liquid-metal', name: 'Liquid Metal', color: '#C8C8D0', note: '녹아내린 금속 같은 반사광' },
-  { id: 'pink-noise', name: 'Pink Noise', color: '#FF2D8D', note: '볼륨을 끝까지 올린 핑크' },
+  { id: 'chrome-lacquer', name: 'Chrome Lacquer', heart: 'chrome', note: '유리처럼 반사되는 립과 네일' },
+  { id: 'heat-wave', name: 'Heat Wave', heart: 'coral', note: '달아오른 볼, 번지는 코럴' },
+  { id: 'liquid-metal', name: 'Liquid Metal', heart: 'silver', note: '녹아내린 금속 같은 반사광' },
+  { id: 'pink-noise', name: 'Pink Noise', heart: 'pink', note: '볼륨을 끝까지 올린 핑크' },
 ]
 
 export const FEATURED_PRODUCTS = {
@@ -16,7 +17,7 @@ export const FEATURED_PRODUCTS = {
     tagline: 'Lacquer shine that clocks in after dark',
     description: '어두운 조명에서 더 선명해지는 하이샤인 립스틱. 한 번에 발색되고 라커처럼 매끈한 광택으로 마무리.',
     texture: 'High-shine lacquer',
-    image: getImage('product-lipstick-blue-chrome', 'product'),
+    image: getImage('product-lipstick-red-stage', 'product'),
     hoverImage: getImage('texture-red-gloss-liquid', 'square'),
     shades: [
       { id: 'night-lacquer', code: '01', name: 'Night Lacquer', hex: '#7A0F3F', finish: 'gloss' },
@@ -43,7 +44,7 @@ export const FEATURED_PRODUCTS = {
     description: '속눈썹 끝까지 색을 올리는 컬러 마스카라. 가는 브러시가 짧은 속눈썹도 놓치지 않고 한 올씩 코팅.',
     texture: 'Buildable color coat',
     image: getImage('product-mascara-magenta', 'product', { focal: '50% 88%' }),
-    hoverImage: getImage('texture-pink-iridescent-glitter', 'square'),
+    hoverImage: getImage('texture-pink-red-discs', 'square'),
     shades: [
       { id: 'feedback', code: '01', name: 'Feedback', hex: '#E0218A', finish: 'gloss' },
       { id: 'blackout', code: '02', name: 'Blackout', hex: '#17171A', finish: 'matte' },
@@ -55,7 +56,7 @@ export const FEATURED_PRODUCTS = {
     description: '눈꺼풀 위에서 금속처럼 반사되는 싱글 섀도. 손끝으로 누르듯 바르면 광택이 가장 또렷.',
     texture: 'Pressed metallic',
     image: getImage('product-pigment-shimmer', 'product'),
-    hoverImage: getImage('texture-chrome-iridescent', 'square'),
+    hoverImage: getImage('texture-gold-glitter', 'square'),
     shades: [
       { id: 'copper-coin', code: '01', name: 'Copper Coin', hex: '#E39A55', finish: 'metallic' },
       { id: 'fuse', code: '02', name: 'Fuse', hex: '#C04A66', finish: 'metallic' },
@@ -78,9 +79,9 @@ export const FEATURED_PRODUCTS = {
 
 export const COVER_STORY: ArticleSummary = {
   id: 'a-eyelid', slug: 'color-outside-the-lid', title: 'Color Outside the Lid',
-  dek: '아이섀도가 눈꺼풀을 벗어났다. 눈썹부터 콧등까지 번지는 레인보우 메이크업의 규칙 없는 규칙.',
+  dek: '눈두덩을 넘어 눈썹뼈까지 올린 핫핑크 섀도, 경계 없이 블렌딩하는 방법',
   topic: 'lookbook', issue: 'Issue 01', readMinutes: 7, publishedAt: '2026-12-18',
-  cover: getImage('editorial-rainbow-eye-macro', 'landscape', { mobile: 'portrait' }),
+  cover: getImage('editorial-hot-pink-wing-macro', 'landscape', { mobile: 'portrait' }),
 }
 
 export const LATEST_ARTICLES: ArticleSummary[] = [
@@ -91,10 +92,10 @@ export const LATEST_ARTICLES: ArticleSummary[] = [
     cover: getImage('texture-glitter-lip', 'square'),
   },
   {
-    id: 'a-chrome-lids', slug: 'chrome-lids-field-guide', title: 'Chrome Lids: A Field Guide',
-    dek: '메탈릭 아이를 실패 없이 바르는 3단계.',
+    id: 'a-glass-lids', slug: 'glass-lids-field-guide', title: 'Glass Lids: A Field Guide',
+    dek: '젖은 듯 빛나는 눈두덩을 만드는 3단계',
     topic: 'how-to', issue: 'Issue 01', readMinutes: 5, publishedAt: '2026-12-12',
-    cover: getImage('editorial-silver-jewel-eye', 'square'),
+    cover: getImage('hero-home-glossy-glow', 'square'),
   },
   {
     id: 'a-orange-nude', slug: 'orange-is-the-new-nude', title: 'Orange Is the New Nude',
@@ -107,9 +108,9 @@ export const LATEST_ARTICLES: ArticleSummary[] = [
 export type Trend = { id: string; name: string; note: string; image: ImageAsset }
 
 export const TRENDS: Trend[] = [
-  { id: 'full-volume', name: 'Full-Volume Pink', note: '얼굴 전체를 캔버스로 쓰는 핑크 페인팅', image: getImage('model-pink-body-paint', 'tall') },
-  { id: 'teal-flood', name: 'Teal Flood', note: '눈가에서 볼까지 흘러내린 청록 글리터', image: getImage('model-glitter-red-lips', 'tall') },
-  { id: 'soft-prism', name: 'Soft Prism', note: '맑은 피부 위에 번진 수채화 아이', image: getImage('model-hood-color-liner', 'tall') },
+  { id: 'pink-filter', name: 'Pink Filter', note: '핑크 렌즈 아래 혈색만 살짝 남긴 맑은 피부', image: getImage('model-pink-wind-hair', 'tall') },
+  { id: 'orange-tint', name: 'Orange Tint', note: '입술 안쪽부터 물들이는 맑은 오렌지 틴트', image: getImage('editorial-orange-lip-tint', 'tall') },
+  { id: 'glass-lip', name: 'Glass Lip', note: '입술 산까지 도톰하게 채운 글로스', image: getImage('editorial-red-gloss-apply', 'tall') },
 ]
 
 export type LabShade = { id: string; name: string; hex: string }
