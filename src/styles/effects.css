@@ -48,11 +48,3 @@
   @keyframes gl-spin { to { transform: rotate(360deg); } }
   @keyframes gl-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.92); } }
 }
-
-/* 히어로 사진: 왼쪽 경계를 섹션 크림색으로 자연스럽게 연결 */
-@media (min-width: 64rem) {
-  .hero-photo::after {
-    content: ''; position: absolute; inset: 0 auto 0 0; width: 24%; pointer-events: none;
-    background: linear-gradient(90deg, var(--bg) 4%, color-mix(in srgb, var(--bg) 45%, transparent) 40%, transparent);
-  }
-}

@@ -6,11 +6,15 @@ import { Button } from '@/components/ui/Button'
 import { RevealLines } from '@/components/ui/RevealLines'
 import { SmartImage } from '@/components/ui/SmartImage'
 
-const CAMPAIGN = getImage('hero-home-clear-rose', 'product')
+// Laptop+는 배경을 양옆으로 넓힌 사진, 그 이하는 원본 비율(3:4)
+const CAMPAIGN = {
+  ...getImage('hero-home-clear-rose-wide', 'hero-panorama', { focal: '66.5% 0%' }),
+  mobile: getImage('hero-home-clear-rose', 'product'),
+}
 
 /**
  * 캠페인 히어로
- * - Laptop+: 왼쪽 카피와 GLOSSY, 오른쪽에 자르지 않은 인물 사진
+ * - Laptop+: 왼쪽 카피와 GLOSSY, 화면을 채우는 인물 사진
  * - 그 이하: 사진 → 경계에 걸친 GLOSSY → 카피
  */
 export function HeroSection() {
@@ -64,21 +68,21 @@ export function HeroSection() {
   }
 
   return (
-    <section ref={ref} data-surface="cream" className="relative overflow-hidden pt-[var(--header-h)] lg:h-svh lg:min-h-[36rem]">
+    <section ref={ref} data-surface="cream" className="relative overflow-hidden pt-[var(--header-h)] lg:h-svh lg:max-h-[78vw] lg:min-h-[36rem]">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[var(--header-h)] bg-paper" />
 
-      {/* 사진 비율(3:4)을 그대로 유지해 얼굴·머리가 잘리지 않음. 배경색이 섹션과 같아 왼쪽 경계가 이어짐 */}
-      <div data-hero-mask className="hero-photo relative aspect-[3/4] overflow-hidden lg:absolute lg:bottom-0 lg:right-0 lg:top-[var(--header-h)]">
+      {/* Laptop+: 사진 배경이 화면 전체를 채움 */}
+      <div data-hero-mask className="relative aspect-[3/4] overflow-hidden lg:absolute lg:inset-x-0 lg:bottom-0 lg:top-[var(--header-h)] lg:aspect-auto">
         <div data-hero-zoom className="size-full origin-top">
           <div data-hero-img className="size-full origin-top">
-            <SmartImage image={CAMPAIGN} priority sizes="(max-width: 1023px) 100vw, 45vw" />
+            <SmartImage image={CAMPAIGN} priority sizes="(max-width: 1023px) 100vw, (max-aspect-ratio: 5/2) 260vh, 100vw" />
           </div>
         </div>
       </div>
 
       <h1
         data-hero-title
-        className="container-gl relative z-[1] -mt-[0.62em] overflow-clip font-display text-[24vw] font-light leading-[1.05] tracking-[-0.045em] text-accent lg:absolute lg:inset-x-0 lg:bottom-[2svh] lg:mt-0 lg:text-[min(16vw,31svh)]"
+        className="container-gl relative z-[1] -mt-[0.62em] overflow-clip font-display text-[24vw] font-light leading-[1.05] tracking-[-0.045em] text-accent lg:absolute lg:inset-x-0 lg:bottom-[2svh] lg:mt-0 lg:text-[min(14vw,28svh)]"
       >
         <span className="sr-only">GLOSSY</span>
         <span aria-hidden="true" className="-ml-[0.05em] inline-flex">

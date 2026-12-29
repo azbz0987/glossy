@@ -4,6 +4,7 @@ import manifest from '@/data/images.client.json'
 /** scripts/image-sources.mjs의 PRESETS와 같은 비율 */
 const RATIOS = {
   'hero-desktop': [16, 9],
+  'hero-panorama': [1885, 734],
   'hero-mobile': [4, 5],
   portrait: [4, 5],
   product: [3, 4],

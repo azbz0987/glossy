@@ -3,15 +3,15 @@
 > 자동 생성 파일 — `node scripts/image-doc.mjs`. 원본 목록은 `scripts/image-sources.mjs`.
 > 시각 검수 페이지: `docs/image-library.html` (glossy 폴더를 루트로 정적 서버 실행 후 열기)
 
-- 총 **120장** · 출력 파일 **934개** (AVIF + WebP, 크롭·폭별)
+- 총 **121장** · 출력 파일 **938개** (AVIF + WebP, 크롭·폭별)
 - 출처: Unsplash 85장 · Pexels 34장
-- 라이선스 주의 1장 (로고 노출 또는 출처 미확인)
+- 라이선스 주의 2장 (로고 노출 또는 출처 미확인)
 
 ## 페이지별 사용 수
 
 | 페이지 | 이미지 수 |
 |---|---|
-| Home | 35 |
+| Home | 36 |
 | Collection | 57 |
 | Product Detail | 53 |
 | Editorial | 15 |
@@ -19,11 +19,12 @@
 | Beauty Lab | 21 |
 | About | 6 |
 
-## Hero Campaign (7)
+## Hero Campaign (8)
 
 | 파일명 | 용도·사용 위치 | 비율(크롭) | 적용 페이지 | Alt | 출처 | 라이선스 |
 |---|---|---|---|---|---|---|
 | `hero/hero-home-clear-rose` | Hero 캠페인 메인 | product 3/4 | Home | 크림색 배경 앞, 볼에 연한 로즈 블러셔를 하고 촉촉한 입술을 한 흑발 모델 | 직접 제공 · 미확인 | ⚠ 확인 완료 · 사용자가 직접 제공한 이미지. 공개 사용 전 출처·라이선스 확인 필요 |
+| `hero/hero-home-clear-rose-wide` | Hero 캠페인 메인 (Laptop 이상) | hero-panorama 1885/734 | Home | 크림색 배경 앞, 볼에 연한 로즈 블러셔를 하고 촉촉한 입술을 한 흑발 모델 | 직접 제공 · 미확인 | ⚠ 확인 완료 · 사용자가 직접 제공한 이미지. 공개 사용 전 출처·라이선스 확인 필요 |
 | `hero/hero-home-split-pink-eye` | Hero 캠페인 메인 | hero-desktop 16/9<br>hero-mobile 4/5 | Home | 빨간 패널 뒤로 얼굴 반쪽만 드러낸, 핑크 아이 메이크업의 모델 | [Unsplash](https://unsplash.com/photos/H_bc6P0VjBQ) · Apostolos Vamvouras | ✅ Unsplash License |
 | `hero/hero-collection-glossy-lips` | Hero 배경 | hero-desktop 16/9<br>hero-mobile 4/5 | Collection | 윤기 나는 글로스를 바른 입술 클로즈업 | [Unsplash](https://unsplash.com/photos/LrXd_-dgwbk) · Michał Bińkiewicz | ✅ Unsplash License |
 | `hero/hero-editorial-pink-glitter-face` | Cover story 풀스크린 | hero-desktop 16/9<br>hero-mobile 4/5 | Editorial | 어두운 배경, 얼굴 전체를 핑크 페인트로 덮고 은색 목걸이를 한 모델 | [Unsplash](https://unsplash.com/photos/rLtI9xhA4KM) · IRIS AVI | ✅ Unsplash License |

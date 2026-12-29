@@ -49,6 +49,50 @@
       "licenseUrl": null
     }
   },
+  "hero-home-clear-rose-wide": {
+    "name": "hero-home-clear-rose-wide",
+    "folder": "hero",
+    "category": "Hero Campaign",
+    "pages": [
+      "Home"
+    ],
+    "slot": "Hero 캠페인 메인 (Laptop 이상)",
+    "alt": "크림색 배경 앞, 볼에 연한 로즈 블러셔를 하고 촉촉한 입술을 한 흑발 모델",
+    "decorative": false,
+    "caution": "사용자가 직접 제공한 이미지. 공개 사용 전 출처·라이선스 확인 필요",
+    "placeholder": "#f8e8e8",
+    "original": {
+      "width": 1885,
+      "height": 734
+    },
+    "variants": {
+      "hero-panorama": {
+        "ratio": "1885/734",
+        "files": [
+          {
+            "w": 1200,
+            "h": 467,
+            "avif": "/assets/images/hero/hero-home-clear-rose-wide-hero-panorama-1200.avif",
+            "webp": "/assets/images/hero/hero-home-clear-rose-wide-hero-panorama-1200.webp"
+          },
+          {
+            "w": 1885,
+            "h": 734,
+            "avif": "/assets/images/hero/hero-home-clear-rose-wide-hero-panorama-1885.avif",
+            "webp": "/assets/images/hero/hero-home-clear-rose-wide-hero-panorama-1885.webp"
+          }
+        ]
+      }
+    },
+    "source": {
+      "provider": "직접 제공",
+      "page": null,
+      "author": "미확인",
+      "profile": null,
+      "license": "미확인",
+      "licenseUrl": null
+    }
+  },
   "hero-home-split-pink-eye": {
     "name": "hero-home-split-pink-eye",
     "folder": "hero",

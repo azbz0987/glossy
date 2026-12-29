@@ -27,7 +27,7 @@ function downloadUrl(img) {
 }
 
 async function fetchOriginal(img) {
-  const file = join(CACHE, `${img.name}.jpg`)
+  const file = join(CACHE, `${img.file ?? img.name}.jpg`)
   if ((!force || !img.src) && (await exists(file))) return file
   if (!img.src) throw new Error(`${img.name}: 직접 제공한 원본이 .image-cache에 없음`)
   const res = await fetch(downloadUrl(img))
@@ -65,6 +65,36 @@ async function extendTopSmooth(input, ratio) {
   return sharp(Buffer.concat([strip, data]), { raw: { width: W, height: H + T, channels: 3 } }).jpeg({ quality: 97 }).toBuffer()
 }
 
+/** 단색에 가까운 배경을 양옆으로 넓힘: 아래쪽을 height까지만 쓰고, 양 끝 배경색을 행마다 이어 칠함 (사진 자체는 그대로) */
+async function extendSides(input, { left, right, height: H }) {
+  const { data, info } = await sharp(input).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+  const W = info.width
+  const EDGE = 6
+  const R = 14
+  const edge = (from) => {
+    const rows = Array.from({ length: H }, (_, y) =>
+      [0, 1, 2].map((c) => Array.from({ length: EDGE }, (_, i) => data[(y * W + from + i) * 3 + c]).reduce((a, b) => a + b) / EDGE),
+    )
+    return rows.map((_, y) => {
+      const part = rows.slice(Math.max(0, y - R), y + R + 1)
+      return [0, 1, 2].map((c) => part.reduce((n, p) => n + p[c], 0) / part.length)
+    })
+  }
+  const l = edge(0)
+  const r = edge(W - EDGE)
+  const width = left + W + right
+  const out = Buffer.alloc(width * H * 3)
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < width; x++) {
+      const inside = x >= left && x < left + W
+      for (let c = 0; c < 3; c++) {
+        out[(y * width + x) * 3 + c] = inside ? data[(y * W + x - left) * 3 + c] : Math.round((x < left ? l : r)[y][c])
+      }
+    }
+  }
+  return sharp(out, { raw: { width, height: H, channels: 3 } }).png().toBuffer()
+}
+
 async function build(img) {
   const file = await fetchOriginal(img)
   // 좌우 반전·색조 보정이 있으면 먼저 적용한 이미지를 원본으로 사용
@@ -75,7 +105,8 @@ async function build(img) {
     if (img.hue || img.saturate) edit = edit.modulate({ hue: img.hue ?? 0, saturation: img.saturate ?? 1 })
     original = await edit.jpeg({ quality: 95 }).toBuffer()
   }
-  if (img.extend?.smoothTop) original = await extendTopSmooth(original, img.extend.smoothTop)
+  if (img.extend?.sides) original = await extendSides(original, img.extend.sides)
+  else if (img.extend?.smoothTop) original = await extendTopSmooth(original, img.extend.smoothTop)
   else if (img.extend) {
     const m = await sharp(original).metadata()
     const topped = await sharp(original)
