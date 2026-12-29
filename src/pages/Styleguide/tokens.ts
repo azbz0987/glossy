@@ -1,7 +1,7 @@
 /** 스타일 가이드 문서화용 토큰 메타데이터 (실제 값의 출처는 src/styles/tokens.css) */
 
 export const PRIMITIVES = [
-  { name: 'Hot Pink', token: '--gl-pink', hex: '#FF2D8D', role: 'Primary · 키 비주얼, 큰 제목', dark: false },
+  { name: 'Hot Pink', token: '--gl-pink', hex: '#FF2D8D', role: 'Primary · 키 비주얼, 버튼, 큰 제목', dark: false },
   { name: 'Electric Orange', token: '--gl-orange', hex: '#FF5B35', role: 'Primary · 호버, 임팩트 섹션', dark: false },
   { name: 'Chrome Silver', token: '--gl-chrome', hex: '#C8C8D0', role: 'Secondary · 배지, 장식, 다크 보조 텍스트', dark: false },
   { name: 'Deep Black', token: '--gl-black', hex: '#111111', role: 'Secondary · 텍스트, 다크 섹션', dark: true },
@@ -9,15 +9,14 @@ export const PRIMITIVES = [
   { name: 'Soft Pink', token: '--gl-soft-pink', hex: '#FFD6E7', role: 'Support · 섹션 리듬', dark: false },
   { name: 'Light Gray', token: '--gl-light-gray', hex: '#F2F2F2', role: 'Support · 구획, 서피스', dark: false },
   { name: 'Pink Ink', token: '--gl-pink-ink', hex: '#D4006A', role: 'A11y · 흰 배경 위 작은 핑크 텍스트', dark: true },
-  { name: 'Gray Ink', token: '--gl-gray-ink', hex: '#26262B', role: 'A11y · 흰 배경 위 보조 텍스트', dark: true },
-  { name: 'Button Pink', token: '--gl-pink-button', hex: '#E0107A', role: 'A11y · 흰 글자 버튼 배경 (4.6:1)', dark: true },
+  { name: 'Gray Ink', token: '--gl-gray-ink', hex: '#6B6B73', role: 'A11y · 흰 배경 위 보조 텍스트', dark: true },
 ] as const
 
 export const SEMANTIC = [
   { group: 'Background', token: '--bg', tw: 'bg-bg', value: '#FFFFFF', use: '페이지·섹션 배경' },
   { group: 'Surface', token: '--surface', tw: 'bg-surface', value: '#F2F2F2', use: '카드 이미지 영역, 입력 배경' },
   { group: 'Text Primary', token: '--fg', tw: 'text-fg', value: '#111111', use: '제목, 본문' },
-  { group: 'Text Secondary', token: '--fg-muted', tw: 'text-fg-muted', value: '#26262B', use: '캡션, 메타 정보' },
+  { group: 'Text Secondary', token: '--fg-muted', tw: 'text-fg-muted', value: '#6B6B73', use: '캡션, 메타 정보' },
   { group: 'Accent text', token: '--accent-fg', tw: 'text-accent-fg', value: '#D4006A', use: '작은 강조 텍스트, 링크 호버' },
   { group: 'Border', token: '--border', tw: 'border-line', value: '#D9D9DF', use: '구분선, 기본 테두리' },
   { group: 'Border strong', token: '--border-strong', tw: 'border-line-strong', value: '#111111', use: '강조 테두리, 포커스 입력' },
@@ -32,7 +31,7 @@ export const SEMANTIC = [
 
 export const SURFACES = [
   { id: 'light', label: 'Light', note: '기본' },
-  { id: 'soft', label: 'Soft', note: 'Collection 페이지' },
+  { id: 'soft', label: 'Soft', note: 'Collection' },
   { id: 'dark', label: 'Dark', note: 'Hero · Footer' },
   { id: 'pink', label: 'Pink', note: 'Beauty Lab' },
   { id: 'orange', label: 'Orange', note: 'Statement' },
@@ -44,9 +43,9 @@ export const TYPE_SCALE = [
   { cls: 't-h2', name: 'H2', sample: 'The return of wet look', font: 'Bebas Neue 400', size: '44 → 96', lh: '0.92', ls: '0.01em' },
   { cls: 't-h3', name: 'H3', sample: 'Chrome lacquer collection', font: 'Space Grotesk 700', size: '26 → 40', lh: '1.1', ls: '-0.02em' },
   { cls: 't-h4', name: 'H4', sample: 'Lacquer Lip Gloss 01 Mirror Pink', font: 'Space Grotesk 600', size: '20 → 24', lh: '1.25', ls: '-0.01em' },
-  { cls: 't-body-lg', name: 'Body Large', sample: '매트의 시대가 끝났다. 올 시즌은 유리처럼 빛나는 입술.', font: 'Inter / Pretendard 400', size: '19 → 22', lh: '1.6', ls: '-0.005em' },
-  { cls: 't-body', name: 'Body', sample: '얇게 한 번이면 투명한 광택, 겹쳐 바르면 라커처럼 진한 컬러로 완성되는 하이샤인 텍스처.', font: 'Inter / Pretendard 400', size: '17 → 18', lh: '1.7', ls: '-0.003em (KO -0.01em)' },
-  { cls: 't-caption', name: 'Caption', sample: 'Photo — Issue 01 · 2026.12.01', font: 'Inter 400', size: '15', lh: '1.45', ls: '0.01em' },
+  { cls: 't-body-lg', name: 'Body Large', sample: '매트의 시대가 끝났다. 올 시즌은 유리처럼 빛나는 입술.', font: 'Inter / Pretendard 400', size: '17 → 20', lh: '1.6', ls: '-0.005em' },
+  { cls: 't-body', name: 'Body', sample: '얇게 한 번이면 투명한 광택, 겹쳐 바르면 라커처럼 진한 컬러로 완성되는 하이샤인 텍스처.', font: 'Inter / Pretendard 400', size: '15 → 16', lh: '1.7', ls: '-0.003em (KO -0.01em)' },
+  { cls: 't-caption', name: 'Caption', sample: 'Photo — Issue 01 · 2026.12.01', font: 'Inter 400', size: '13', lh: '1.45', ls: '0.01em' },
   { cls: 't-label', name: 'Label', sample: 'Issue 01 / Trend', font: 'Space Grotesk 600', size: '12', lh: '1.2', ls: '0.14em · uppercase' },
 ] as const
 
@@ -91,7 +90,7 @@ export const RATIOS = [
 ] as const
 
 export const INTERACTIONS = [
-  { el: 'Primary button', hover: '버튼 핑크 → 검정 + Gloss Sweep', active: 'Active 색 + scale 0.97', focus: '3px 핑크 링 · offset 3', dur: '300ms / sweep 600ms' },
+  { el: 'Primary button', hover: '핑크 → 오렌지 + Gloss Sweep', active: 'Active 색 + scale 0.97', focus: '3px 핑크 링 · offset 3', dur: '300ms / sweep 600ms' },
   { el: 'Secondary button', hover: '배경·글자 반전', active: 'scale 0.97', focus: '동일', dur: '300ms' },
   { el: 'Text link', hover: '밑줄 왼→오 드로잉 + Accent 색', active: '—', focus: '밑줄 고정 + 링', dur: '300ms' },
   { el: 'Card', hover: '이미지 교체 + 1.04 확대 + 셰이드 칩 등장', active: '—', focus: '카드 전체 링 (stretched)', dur: '300 / 600ms' },

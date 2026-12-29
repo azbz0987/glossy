@@ -42,7 +42,7 @@ src/
 ### 원시 토큰
 | Token | Hex | 역할 |
 |---|---|---|
-| `--gl-pink` | #FF2D8D | Primary · 키 비주얼 |
+| `--gl-pink` | #FF2D8D | Primary · 키 비주얼, 버튼 |
 | `--gl-orange` | #FF5B35 | Primary · 호버, 임팩트 섹션 |
 | `--gl-chrome` | #C8C8D0 | Secondary · 배지, 장식 |
 | `--gl-black` | #111111 | Secondary · 텍스트, 다크 섹션 |
@@ -50,9 +50,7 @@ src/
 | `--gl-soft-pink` | #FFD6E7 | 섹션 리듬 |
 | `--gl-light-gray` | #F2F2F2 | 구획, 서피스 |
 | `--gl-pink-ink` | #D4006A | 흰 배경 위 작은 핑크 텍스트 (5.2:1) |
-| `--gl-gray-ink` | #26262B | 흰 배경 위 보조 텍스트 (15:1) |
-| `--gl-pink-button` | #E0107A | 흰 글자를 올리는 버튼 전용 핑크 (4.6:1) |
-| `--campaign-gradient` | #FF9A62 → #FF7F9A → #FF62B0 | 홈 히어로 배경 (검정 글자, 큰 흰색 GLOSSY 전용) |
+| `--gl-gray-ink` | #6B6B73 | 흰 배경 위 보조 텍스트 (5.3:1) |
 
 ### 시맨틱 토큰 (Light 기준)
 | 이름 | 변수 | Tailwind | 값 |
@@ -60,7 +58,7 @@ src/
 | Background | `--bg` | `bg-bg` | #FFFFFF |
 | Surface | `--surface` | `bg-surface` | #F2F2F2 |
 | Text Primary | `--fg` | `text-fg` | #111111 |
-| Text Secondary | `--fg-muted` | `text-fg-muted` | #26262B |
+| Text Secondary | `--fg-muted` | `text-fg-muted` | #6B6B73 |
 | Accent text | `--accent-fg` | `text-accent-fg` | #D4006A |
 | Border | `--border` | `border-line` | #D9D9DF |
 | Border strong | `--border-strong` | `border-line-strong` | #111111 |
@@ -96,9 +94,9 @@ src/
 | H2 | `.t-h2` | Bebas 400 | 44 → 96 | 0.92 | 0.01em |
 | H3 | `.t-h3` | Space Grotesk 700 | 26 → 40 | 1.1 | -0.02em |
 | H4 | `.t-h4` | Space Grotesk 600 | 20 → 24 | 1.25 | -0.01em |
-| Body Large | `.t-body-lg` | Inter/Pretendard 400 | 19 → 22 | 1.6 | -0.005em |
-| Body | `.t-body` | Inter/Pretendard 400 | 17 → 18 | 1.7 | -0.003em (KO -0.01em) |
-| Caption | `.t-caption` | Inter 400 | 15 | 1.45 | 0.01em |
+| Body Large | `.t-body-lg` | Inter/Pretendard 400 | 17 → 20 | 1.6 | -0.005em |
+| Body | `.t-body` | Inter/Pretendard 400 | 15 → 16 | 1.7 | -0.003em (KO -0.01em) |
+| Caption | `.t-caption` | Inter 400 | 13 | 1.45 | 0.01em |
 | Label | `.t-label` | Space Grotesk 600 | 12 | 1.2 | 0.14em, 대문자 |
 
 - 숫자·데이터: `.t-num` (tabular-nums) — 가격, 개수, 날짜
@@ -172,7 +170,7 @@ Tailwind 기본 `sm`, `2xl`은 비활성화.
 
 | 요소 | Hover | Active | Focus | 시간 |
 |---|---|---|---|---|
-| Primary button | 버튼 핑크 → 검정 + Gloss Sweep | Active 색 + scale 0.97 | 3px 링, offset 3 | 300ms / sweep 600ms |
+| Primary button | 핑크 → 오렌지 + Gloss Sweep | Active 색 + scale 0.97 | 3px 링, offset 3 | 300ms / sweep 600ms |
 | Secondary button | 배경·글자 반전 | scale 0.97 | 동일 | 300ms |
 | Text link | 밑줄 드로잉 + Accent 색 | — | 밑줄 고정 + 링 | 300ms |
 | Card | 이미지 교체 + 1.04 확대 + 셰이드 칩 | — | 카드 전체 링 | 300/600ms |
@@ -203,23 +201,7 @@ Tailwind 기본 `sm`, `2xl`은 비활성화.
 ## 이미지·스크롤 모션 사용법 (STEP 04 추가)
 
 - 이미지: `getImage(이름, 크롭, { focal, mobile })` (`src/lib/images.ts`) → `SmartImage`. AVIF/WebP srcset 자동, `mobile`은 1024px 미만에서 쓰는 별도 크롭
-- 스크롤 모션: 페이지에서 `useScrollMotion(ref)`를 한 번 호출하고 마크업에 `data-reveal="lines | mask | fade"`, `data-drift="-90"` 지정
+- 스크롤 모션: 페이지에서 `useScrollMotion(ref)`를 한 번 호출하고 마크업에 `data-reveal="lines | mask | fade"`, `data-parallax`, `data-drift="-90"` 지정
 - 대형 타이틀: `RevealLines` + 조상에 `data-reveal="lines"`
-- 마스크로 열리는 이미지: `ParallaxImage` (비율은 className)
+- 마스크 + 패럴랙스 이미지: `ParallaxImage` (비율은 className)
 - '동작 줄이기' 설정에서는 GSAP 모션을 만들지 않고 콘텐츠를 바로 표시
-
-## 사진 톤 기준
-
-- 사진의 주된 색은 핑크·오렌지·레드 계열만 사용. 받쳐 주는 색은 블랙·화이트·실버·피부톤
-- 선명한 비비드 톤을 사용. 파스텔 핑크·연한 오렌지·베이지가 넓게 보이는 사진은 피하고, 조금 흐린 사진은 `saturate`로 채도를 올림
-- 인물은 예쁘게 정돈된 뷰티 화보 위주. 바디 페인팅처럼 인상이 센 사진은 쓰지 않음
-- 사진이 잘리지 않도록 원본 비율과 가까운 틀을 씀 (세로 인물은 2:3 `ratio-tall`)
-- 파랑·보라·청록·노랑·무지개색이 눈에 띄는 사진은 쓰지 않음
-- 배경 핑크가 보랏빛으로 치우치면 `image-sources.mjs`의 `hue`로 브랜드 핑크에 맞춤
-- 예외: Beauty Lab 컬러 팔레트는 여러 색을 사용 (핑크·오렌지·골드·청록·보라·실버)
-
-## 설명 문구 기준
-
-- 질감, 바르는 방법, 결과처럼 구체적인 내용을 짧게 씀. 추상적인 비유와 세 단어 나열은 피함
-- 한 줄 설명과 마지막 문장에는 마침표를 쓰지 않음. 한 줄 안에 문장이 두 개 이상 이어질 때만 사이에 사용
-- 두 문장이면 가능한 한 줄을 나눔. 문장형은 해요체

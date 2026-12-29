@@ -8,14 +8,14 @@ import { RevealLines } from '@/components/ui/RevealLines'
 import { ProductCard } from '@/components/cards/ProductCard'
 import { ProductModal } from '@/components/overlays/ProductModal'
 
-const { lipstick, powder, mascara, highlighter, nail } = FEATURED_PRODUCTS
+const { lipstick, powder, mascara, pigment, nail } = FEATURED_PRODUCTS
 
 /** 대표 컬렉션: 서로 다른 비율의 카드를 좌우 두 단에 어긋나게 배치 */
 export function FeaturedCollectionSection() {
   const [product, setProduct] = useState<ProductDetail | null>(null)
 
   return (
-    <section data-surface="light" aria-labelledby="featured-title" className="section">
+    <section data-surface="soft" aria-labelledby="featured-title" className="section">
       <div className="container-gl grid-12 gap-y-12">
         <div className="grid content-start gap-12 lg:col-span-7! lg:gap-20">
           <div className="grid gap-8 lg:pr-[14%]">
@@ -23,9 +23,7 @@ export function FeaturedCollectionSection() {
               <RevealLines lines={['Featured', 'collection']} />
             </h2>
             <p data-reveal="fade" className="t-body-lg max-w-[36ch]">
-              광택, 치크, 펄, 컬러로 나눈 네 가지 컬렉션
-              <br />
-              이번 시즌 대표 제품부터 만나보세요
+              색 하나에서 시작한 네 개의 컬렉션. 질감과 온도, 소리까지 다르게 만들었습니다.
             </p>
             <ul data-reveal="fade" className="border-t-2 border-line-strong">
               {COLLECTIONS.map((c) => (
@@ -61,7 +59,7 @@ export function FeaturedCollectionSection() {
                 <ProductCard product={mascara} size="sm" onQuickView={() => setProduct(mascara)} />
               </div>
               <div data-reveal="fade" className="max-md:pt-10">
-                <ProductCard product={highlighter} size="sm" onQuickView={() => setProduct(highlighter)} />
+                <ProductCard product={pigment} size="sm" onQuickView={() => setProduct(pigment)} />
               </div>
             </div>
           </div>

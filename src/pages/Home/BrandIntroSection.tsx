@@ -3,8 +3,8 @@ import { ParallaxImage } from '@/components/ui/ParallaxImage'
 import { RevealLines } from '@/components/ui/RevealLines'
 import { TextLink } from '@/components/ui/TextLink'
 
-const MAIN = getImage('model-orange-sunlight', 'tall')
-const SUB = getImage('model-hot-pink-wing', 'tall')
+const MAIN = getImage('model-lilac-fur', 'tall')
+const SUB = getImage('brand-intro-violet-portrait', 'portrait')
 
 /** 브랜드 소개: 대형 타이틀이 세로 화보를 가로질러 겹치는 에디토리얼 레이아웃 */
 export function BrandIntroSection() {
@@ -31,10 +31,7 @@ export function BrandIntroSection() {
         >
           <p className="t-ko-heading text-balance text-[clamp(1.5rem,1.2rem+0.9vw,2rem)]!">선 밖으로 번진 색이 더 솔직하다</p>
           <p className="t-body text-fg-muted">
-            립을 볼에 바르고, 섀도를 눈썹까지 올려도 좋아요
-          </p>
-          <p className="t-body text-fg-muted">
-            메이크업을 마음대로 즐기는 사람들의 룩과 제품을 GLOSSY에서 만나보세요
+            GLOSSY는 잘 바르는 법을 가르치지 않습니다. 번지고, 흐르고, 과하게 빛나는 순간을 모아 각자의 태도로 보여 줍니다.
           </p>
           <TextLink to="/about" arrow>
             Read our story
@@ -44,7 +41,7 @@ export function BrandIntroSection() {
         <ParallaxImage
           image={SUB}
           sizes="(min-width: 1024px) 24vw, 45vw"
-          className="ratio-tall mt-10 col-span-2! md:col-span-3! md:row-start-2 md:mt-[calc(14vw+2.5rem)] lg:col-span-3! lg:col-start-1! lg:row-start-1 lg:mt-10 lg:self-start"
+          className="ratio-portrait mt-10 col-span-2! md:col-span-3! md:row-start-2 md:mt-[calc(14vw+2.5rem)] lg:col-span-3! lg:col-start-1! lg:row-start-1 lg:mt-10 lg:self-start"
         />
       </div>
     </section>

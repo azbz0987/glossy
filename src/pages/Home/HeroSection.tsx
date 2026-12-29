@@ -6,12 +6,12 @@ import { Button } from '@/components/ui/Button'
 import { RevealLines } from '@/components/ui/RevealLines'
 import { SmartImage } from '@/components/ui/SmartImage'
 
-const CAMPAIGN = getImage('hero-home-wet-gloss', 'hero-poster')
+const CAMPAIGN = getImage('hero-home-split-pink-eye', 'hero-desktop', { mobile: 'hero-mobile' })
 
 /**
  * 캠페인 히어로
- * - Laptop+: 좌우 분할. 왼쪽 오렌지→핑크 배경에 카피와 GLOSSY, 오른쪽에 잘리지 않은 세로 사진
- * - 그 이하: 사진 → 경계에 걸친 GLOSSY → 같은 배경의 카피 블록
+ * - Laptop+: 풀스크린 이미지. 빨간 패널 위에 카피, 하단에 화면 폭 GLOSSY
+ * - 그 이하: 세로 크롭 이미지 → 경계에 걸친 GLOSSY → 핫핑크 카피 블록
  */
 export function HeroSection() {
   const ref = useRef<HTMLElement>(null)
@@ -35,22 +35,28 @@ export function HeroSection() {
           .from('[data-hero-fade]', { y: 20, autoAlpha: 0, duration: 0.8, stagger: 0.1 }, 1.35)
       })
 
-      // 고정된 히어로 위로 다음 섹션이 덮임
+      // 고정된 히어로 위로 다음 섹션이 덮임 + 이미지 확대
       mm.add(MOTION_LG, () => {
         gsap
           .timeline({
             defaults: { ease: 'none' },
             scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true, pin: true, pinSpacing: false },
           })
+          .to('[data-hero-zoom]', { scale: 1.18 }, 0)
           .to('[data-hero-title]', { yPercent: -18 }, 0)
           .to('[data-hero-copy]', { y: -80 }, 0)
       })
 
       mm.add(MOTION_POINTER, () => {
         const opts = { duration: 0.9, ease: 'power3.out' }
+        const imgX = gsap.quickTo('[data-hero-mouse]', 'x', opts)
+        const imgY = gsap.quickTo('[data-hero-mouse]', 'y', opts)
         const titleX = gsap.quickTo('[data-hero-title]', 'x', opts)
         const onMove = (e: PointerEvent) => {
           const dx = e.clientX / window.innerWidth - 0.5
+          const dy = e.clientY / window.innerHeight - 0.5
+          imgX(dx * -36)
+          imgY(dy * -24)
           titleX(dx * 20)
         }
         const el = ref.current
@@ -67,20 +73,21 @@ export function HeroSection() {
   }
 
   return (
-    <section ref={ref} data-surface="orange" className="relative overflow-hidden bg-[image:var(--campaign-gradient)] lg:h-svh lg:min-h-[36rem]">
-      {/* 틀 비율 = 사진 비율(9:17)이라 어느 화면에서도 사진 전체가 보임. 1280px 미만은 헤더 아래에서 시작 */}
-      <div
-        data-hero-mask
-        className="relative mx-auto mt-[var(--header-h)] aspect-[9/17] overflow-hidden md:h-[76svh] lg:absolute lg:bottom-0 lg:right-0 lg:mt-0 lg:h-[calc(100%-var(--header-h))] lg:max-w-[47%] min-[80rem]:h-full"
-      >
-        <div data-hero-img className="size-full">
-          <SmartImage image={CAMPAIGN} priority sizes="(max-width: 767px) 100vw, 54svh" />
+    <section ref={ref} data-surface="pink" className="relative overflow-hidden lg:h-svh lg:min-h-[36rem]">
+      <div data-hero-mask className="relative h-[62svh] min-h-[22rem] overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
+        <div data-hero-mouse className="absolute -inset-[3%]">
+          <div data-hero-zoom className="size-full">
+            <div data-hero-img className="size-full">
+              <SmartImage image={CAMPAIGN} priority sizes="(max-width: 1023px) 110vw, 106vw" />
+            </div>
+          </div>
         </div>
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/70 to-transparent" />
       </div>
 
       <h1
         data-hero-title
-        className="relative z-[1] -mt-[0.43em] overflow-clip text-center font-display text-[42vw] leading-[0.86] text-paper lg:absolute lg:inset-x-0 lg:-bottom-[0.08em] lg:mt-0 lg:pl-[max(var(--gutter-x),calc((100%-var(--content-max))/2))] lg:text-left lg:text-[min(43svh,29vw)]"
+        className="relative z-[1] -mt-[0.43em] overflow-clip text-center font-display text-[42vw] leading-[0.86] text-paper lg:absolute lg:inset-x-0 lg:-bottom-[0.08em] lg:mt-0 lg:text-[min(43vw,60svh)]"
       >
         <span className="sr-only">GLOSSY</span>
         <span aria-hidden="true" className="inline-flex">
@@ -94,16 +101,14 @@ export function HeroSection() {
 
       <div
         data-hero-copy
-        className="container-gl relative z-[2] grid gap-5 pb-14 pt-5 md:grid-cols-2 md:gap-x-8 lg:absolute lg:inset-x-0 lg:top-[calc(var(--header-h)+4svh)] lg:block lg:p-0"
+        className="container-gl relative z-[2] grid gap-5 pb-14 pt-5 md:grid-cols-2 md:gap-x-8 lg:absolute lg:inset-x-0 lg:top-[calc(var(--header-h)+4svh)] lg:block lg:p-0 lg:text-paper"
       >
         <p className="t-h2 lg:text-[min(5.6vw,10svh)]">
           <RevealLines lines={['Beauty is', 'an attitude.']} />
         </p>
         <div className="grid justify-items-start gap-6 lg:mt-[2.4svh] lg:gap-[3svh]">
           <p data-hero-fade className="t-body max-w-[34ch]">
-            정답 없는 뷰티를 기록하는 컬처 플랫폼
-            <br />
-            색은 더 크게, 광택은 더 뻔뻔하게
+            정답 없는 뷰티를 기록하는 컬처 플랫폼. 색은 더 크게, 광택은 더 뻔뻔하게.
           </p>
           <div data-hero-fade className="flex items-center gap-3">
             <Button to="/collection" size="lg" icon={<ArrowRight className="size-5" />}>
